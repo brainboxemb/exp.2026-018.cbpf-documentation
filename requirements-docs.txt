@@ -1,0 +1,4 @@
+Sphinx==8.2.3
+myst-parser==5.0.0
+sphinx-needs==9.4.0
+sphinx-test-reports==4.1.0

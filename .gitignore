@@ -1,0 +1,6 @@
+_bdd/
+docs/_generated/
+_build/
+.venv/
+__pycache__/
+.pytest_cache/

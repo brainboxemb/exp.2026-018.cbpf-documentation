@@ -1,0 +1,72 @@
+# Documentation architecture
+
+## Objective
+
+A reader starts at a public API operation and can navigate directly to its SolidCraft mapping, executable requirements, generated CAD output and actual test results. The same content is discoverable by command or verification status.
+
+## Ownership and sources
+
+| Content | Canonical source | Documentation mechanism |
+| --- | --- | --- |
+| API signature and behavior | CBPF Python source and docstrings | Sphinx autodoc + Napoleon |
+| Expected behavior | Experiment 017 Gherkin | MyST/Sphinx literalinclude, original source retained |
+| Native command contract | SolidCraft external documentation, pinned engine | Link to external docs; versioned observed command trace |
+| Observed command sequence | Stubbed callback / real native session | Small pytest-bdd capture hook |
+| CAD image and measurements | Same native scenario session | Existing SolidCraft screenshot and measure APIs |
+| Test result | Actual JUnit XML | Sphinx-Test-Reports |
+| Navigation and relationship | A short API operation page | Sphinx toctree, cross-references, Needs links |
+
+The maintained pages add narrative and links, not copies of signatures, feature bodies, commands or result counts.
+
+## Logical tree
+
+```text
+API reference
+  3D primitives
+    Box
+    Cylinder
+  Boolean operations
+    Cut
+Backend command index   -> API operation / observed command sequence
+Verification index      -> API operation / imported test evidence
+Architecture and research
+```
+
+## Build flow
+
+```text
+Pinned CBPF source             Pinned BDD feature files
+       |                                |
+       +------- pytest-bdd ------------+
+                    |
+          +---------+----------+
+          |                    |
+    Stubbed connector     SolidCraft runtime
+    observed commands     commands, CAD render, measurements
+          |                    |
+          +----- JUnit --------+
+                    |
+            Sphinx + MyST
+   autodoc + literalinclude + Test-Reports
+                    |
+              HTML site + raw evidence
+```
+
+This experiment uses the existing BDD scenarios, selected with standard pytest markers and name filters. There is no custom parser, site generator or test runner. The capture hook records a representative scenario for each operation; the remaining cases still contribute actual JUnit evidence. For Cylinder, no native standalone test exists in the pinned source, so no standalone native render or pass is claimed.
+
+The current reference slice uses explicit file/section references and per-operation selection. Scaling to hundreds of APIs will require stable operation/scenario IDs and a standard mechanism for linking JUnit properties; do not treat manually maintained name filters as the final architecture.
+
+## Acceptance criteria
+
+| ID | Criterion |
+| --- | --- |
+| AC01 | The strict documentation build generates a navigable HTML site for Box, Cylinder and Cut from the pinned inputs. |
+| AC02 | API signatures are obtained from Python source; no signature is retyped in Markdown. |
+| AC03 | Displayed Gherkin is included from the executable source; no copied feature text. |
+| AC04 | Observed commands are captured during actual integration tests; native images and measurements come from those native sessions. |
+| AC05 | Actual JUnit results are imported and linked to the relevant operation. Missing native coverage is explicit. |
+| AC06 | The run records CBPF, BDD and runtime revisions and uploads both the site and raw evidence. |
+| AC07 | A deliberate failure and missing evidence cannot be displayed as a passing verification. Test this in the next phase. |
+| AC08 | Compare authoring effort and scaling for new operations, including stable scenario IDs and automated reverse indices. |
+
+No production adoption is implied by implementing the reference slice. Review the rendered site and test the remaining acceptance criteria before selecting a tool.

@@ -1,0 +1,73 @@
+name: Documentation reference slice
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  documentation:
+    runs-on: ubuntu-latest
+    env:
+      SOLIDCRAFT_IMAGE: ghcr.io/brainboxemb/cad-solidcraft@sha256:2c4335dd7124c03237e48006608fbdbc591e1a37636e9e37dd05bab011344849
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: brainboxemb/exp.2026-017.cbpf-bdd
+          ref: 08b3ba6290418220457928d33a39ac76d9d2cdfb
+          path: _bdd
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            _bdd/requirements.txt
+            requirements-docs.txt
+      - name: Install pinned dependencies
+        run: python -m pip install -r _bdd/requirements.txt -r requirements-docs.txt
+      - name: Prepare evidence and pinned CAD runtime
+        run: |
+          mkdir -p docs/_generated
+          docker pull "$SOLIDCRAFT_IMAGE"
+          docker run --rm "$SOLIDCRAFT_IMAGE" solidcraft-cli --version | tee version.txt
+          grep -Fx 'solidcraft-cli 0.57.0' version.txt
+          echo "EVIDENCE_DIR=$PWD/docs/_generated" >> "$GITHUB_ENV"
+          echo "PYTHONPATH=$PWD" >> "$GITHUB_ENV"
+          echo "SOLIDCRAFT_COMMAND=docker run --rm -i --network none --user $(id -u):$(id -g) -e HOME=/tmp -v '$PWD:$PWD' $SOLIDCRAFT_IMAGE solidcraft-cli" >> "$GITHUB_ENV"
+          {
+            echo "Documentation source: $(git rev-parse HEAD)"
+            echo "BDD source: $(git -C _bdd rev-parse HEAD)"
+            echo "CBPF dependency:"
+            grep '^cbpf @' _bdd/requirements.txt
+            echo "Runtime image: $SOLIDCRAFT_IMAGE"
+            cat version.txt
+            echo "CI run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } > docs/_generated/provenance.txt
+      - name: Stubbed command integration
+        working-directory: _bdd
+        run: |
+          python -m pytest -p capture_evidence tests/test_features.py -m stub -k 'create_a_box or verify_centered_box_placement_and_defaults or reject_an_invalid_box' --junitxml="$EVIDENCE_DIR/box-stub.xml"
+          python -m pytest -p capture_evidence tests/test_features.py -m stub -k 'create_a_cylinder' --junitxml="$EVIDENCE_DIR/cylinder-stub.xml"
+          python -m pytest -p capture_evidence tests/test_features.py -m stub -k 'create_a_plate_with' --junitxml="$EVIDENCE_DIR/cut-stub.xml"
+      - name: Real SolidCraft integration
+        working-directory: _bdd
+        run: |
+          python -m pytest -p capture_evidence tests/test_features.py -m native -k 'create_a_box or verify_centered_placement' --junitxml="$EVIDENCE_DIR/box-native.xml"
+          python -m pytest -p capture_evidence tests/test_features.py -m native -k 'create_a_plate_with' --junitxml="$EVIDENCE_DIR/cut-native.xml"
+      - name: Build strict documentation
+        run: python -m sphinx -W --keep-going -b html docs _build/html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-evidence
+          path: docs/_generated/
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: documentation-site
+          path: _build/html/
