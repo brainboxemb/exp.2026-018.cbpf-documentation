@@ -93,6 +93,8 @@ def test_workspace_is_the_same_graph_and_upstream_ui():
             assert observed == sorted(need[field])
         assert (PAGES / f"mkdocs/objects/{object_id}/index.html").is_file()
         if need["type"] == "testcase":
+            from urllib.parse import urlsplit
+            assert "//" not in urlsplit(item["source_url"]).path
             assert need["result"] in item["content"]
             assert need["scenario_id"] in item["content"]
 

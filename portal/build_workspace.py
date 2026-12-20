@@ -62,7 +62,7 @@ def definition(need, needs, doc_revision, bdd_revision):
         filename = "solidcraft_geometry.feature" if backend == "native" else "solidcraft_commands.feature"
         feature = ROOT / "_bdd/features" / filename
         line, scenario = scenario_source(feature, need["scenario_id"])
-        source = f"{BDD_REPO}//blob/{bdd_revision}/features/{filename}#L{line}"
+        source = f"{BDD_REPO}/blob/{bdd_revision}/features/{filename}#L{line}"
         content = (
             f"**Scenario:** `{need['scenario_id']}`\n\n"
             f"**Executed case:** `{need['case']}`\n\n"
