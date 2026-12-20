@@ -151,3 +151,20 @@ def test_architecture_reference_is_shared_and_traceable():
     ).read_bytes()
     for object_id in ("IR_MODEL", "IR_BOOLEAN", "ARCH_PLAN"):
         assert (PAGES / f"mkdocs/objects/{object_id}/index.html").is_file()
+
+
+def test_product_architecture_navigation_and_evidence():
+    for slug in ("system", "history", "successor"):
+        for prefix, suffix in (("sphinx", ".html"), ("mkdocs", "/index.html")):
+            assert (PAGES / f"{prefix}/design/{slug}{suffix}").is_file()
+    for prefix, suffix in (("sphinx", ".html"), ("mkdocs", "/index.html")):
+        history = (PAGES / f"{prefix}/design/history{suffix}").read_text()
+        assert "receiver_history_newest_first" in history
+        assert "BodyMoveIR" in history and "BooleanIR" in history
+        successor = (PAGES / f"{prefix}/design/successor{suffix}").read_text()
+        assert "proposal, not accepted design" in successor
+    graph = json.loads((PAGES / "sphinx/needs.json").read_text())
+    needs = graph["versions"][graph["current_version"]]["needs"]
+    assert "IR_LINEAGE" in needs["IR_BOOLEAN"]["links"]
+    assert "IR_COMPONENT" in needs["IR_OCCURRENCE"]["links"]
+    assert "ARCH_PLAN" in needs["ARCH_EXECUTION"]["links"]

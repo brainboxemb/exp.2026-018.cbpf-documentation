@@ -1,0 +1,19 @@
+digraph Packages {
+  graph [rankdir=TB, bgcolor="transparent", pad=0.25, nodesep=0.45, ranksep=0.5, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fillcolor="#f4f7fc", color="#50709e", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#526175", arrowsize=0.75];
+  Forge [label="Forge\napplication"];
+  Compiler [label="compilation\nload and select roots"];
+  Frontend [label="frontend\nmodeling API and ownership"];
+  IR [label="ir\nneutral model intent", fillcolor="#edf6ee"];
+  Backend [label="backend.solidcraft\nexecution and translation"];
+  Runtime [label="SolidCraft runtime\nCAD geometry", fillcolor="#fff3df"];
+  Forge -> Compiler [label="load_model"];
+  Compiler -> Frontend [label="execute source / to_ir"];
+  Frontend -> IR [label="construct typed intent"];
+  Compiler -> IR [label="assemble ModelIR"];
+  Forge -> Backend [label="execute(ModelIR)"];
+  Backend -> IR [label="read / validate"];
+  Backend -> Runtime [label="native requests"];
+  {rank=same; Compiler; Backend}
+}

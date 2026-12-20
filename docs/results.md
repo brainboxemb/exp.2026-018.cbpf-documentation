@@ -36,7 +36,11 @@ The Event Timing workspace presentation is reused from commit 0e53a7155a2e2e3b9d
 
 ## Product architecture and IR reference
 
-The new design section separates the library architecture from documentation infrastructure. It describes the pinned implementation, adds navigable architecture and IR objects with links from the public API, renders a selected class relationship diagram and generates actual ModelIR.to_dict() and pure command plan examples from the already-tested model sources. Both sites consume the same architecture source and generated evidence. No CBPF implementation change or future IR design decision is made. The first architecture build is pending.
+The new design section separates the library architecture from documentation infrastructure. It describes the pinned implementation, adds navigable architecture and IR objects with links from the public API, renders a selected class relationship diagram and generates actual ModelIR.to_dict() and pure command plan examples from the already-tested model sources. Both sites consume the same architecture source and generated evidence. No CBPF implementation change or future IR design decision is made. [Run 50665772603](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50665772603) passed both documentation builds, IR checks, browser checks and deployment.
+
+## Architecture structure and history probes
+
+The product architecture now has separate system/package, IR, operation history and successor candidate pages. The two backend-free probes distinguish folded primitive placement from retained composite move history and check the actual compiler/lineage output. The successor text records a candidate separation of authored operations, neutral evaluation and native translation without approving a new object hierarchy. Six additional architecture objects extend the existing graph. Build verification is pending.
 
 ## Next experiments
 

@@ -95,7 +95,7 @@ def definition(need, needs, doc_revision, bdd_revision):
         content += f"```json\n{captured.read_text().strip()}\n```\n\n"
         content += f"[Download requests]({SITE}evidence/{captured.name})"
     elif kind in ("irtype", "arch"):
-        content += f"\n\n[Product architecture and compiled examples]({SITE}design/ir/)"
+        content += f"\n\n[Product architecture reference]({SITE}{need['docname']}/)"
     elif kind == "command":
         content += f"\n\n[Observed mapping index]({SITE}backend/)"
         for target in need["links_back"]:

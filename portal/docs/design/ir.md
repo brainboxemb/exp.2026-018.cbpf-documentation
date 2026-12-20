@@ -21,6 +21,8 @@ The arrows labelled with field names show references or containment; hollow arro
 
 {% endfor %}
 
+See [Operation history](history.md) and [System and package architecture](system.md).
+
 ## Actual Python class declarations
 
 The signatures below are generated from the installed pinned library, not maintained separately.

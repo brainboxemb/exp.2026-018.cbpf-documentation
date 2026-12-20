@@ -70,7 +70,7 @@ A frozen PrimitiveGeometryIR with diameter, height and authored axis. It validat
 
 ```{irtype} BooleanIR
 :id: IR_BOOLEAN
-:links: IR_SHAPE
+:links: IR_SHAPE, IR_LINEAGE
 
 A frozen operation with left and right ShapeIR operands and join, cut or intersect. The left operand is the receiver, the right is the tool. Its lineage preserves operand identities; its authored origin follows the left operand. The backend decides whether to lower it to a direct native feature or a separate combine.
 
@@ -102,7 +102,7 @@ A frozen extrusion intent referencing either a SketchIR or a ProfileIR. It retai
 
 ```{irtype} ComponentIR
 :id: IR_COMPONENT
-:links: IR_SHAPE
+:links: IR_SHAPE, IR_OCCURRENCE
 
 A frozen local solid definition containing shape or component roots and occurrence, placement and joint actions. It has one implicit identity occurrence and may carry assembly, material and anchor metadata. Component ownership and occurrence identity are distinct from the shape geometry hierarchy.
 
@@ -119,6 +119,8 @@ ShapeTranslator lowers supported model roots to an ordered list of PlannedComman
 
 [Implementation source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cbbf48d7cbce87d3c062305ed4a52414604459f1/src/cbpf/backend/solidcraft/translators/plan.py)
 ```
+
+See {doc}`history` for the operation history and {doc}`system` for component and execution boundaries.
 
 ## Actual Python class declarations
 

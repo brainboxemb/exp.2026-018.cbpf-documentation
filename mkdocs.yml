@@ -59,7 +59,11 @@ nav:
       - Boolean operations:
           - Cut: api/cut.md
   - Product architecture:
+      - Overview: design/index.md
+      - System and packages: design/system.md
       - Intermediate Representation: design/ir.md
+      - Operation history: design/history.md
+      - Successor candidate: design/successor.md
   - SolidCraft output: backend.md
   - Verification: verification.md
   - Traceability workspace: workspace.md
