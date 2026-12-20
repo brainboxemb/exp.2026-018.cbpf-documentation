@@ -1,6 +1,6 @@
 ## Scope and design status
 
-This is an **as-built reference** for the CBPF revision pinned by this experiment (`cbbf48d7cbce87d3c062305ed4a52414604459f1`). It is not the proposed replacement architecture. It documents the current model so a later design can be compared explicitly rather than silently treating current behavior as a future requirement.
+This is an **as-built reference** for the CBPF revision pinned by this experiment (see generated build provenance). It is not the proposed replacement architecture. It documents the current model so a later design can be compared explicitly rather than silently treating current behavior as a future requirement.
 
 The intermediate representation (IR) describes the author's model intent. It is not the SolidCraft request list, and it is not the realized CAD topology. A backend can use authored dimensions and placements without knowing native face or body identifiers.
 

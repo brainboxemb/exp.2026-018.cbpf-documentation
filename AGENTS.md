@@ -7,3 +7,5 @@
 - Keep any evidence capture adapter small and independent of the documentation renderer.
 - An absent or failed test is never presented as a pass. Record the source revision, CAD version and run.
 - Keep one navigable page per API operation, with secondary backend and verification indices. Write readable technical English.
+
+- Class responsibility, fields, invariants, ownership and method contracts belong to Python docstrings and type annotations. Reference pages may select symbols and link evidence; never maintain a second class description in Markdown. Use renderer-native source browsing instead of hardcoded GitHub blob links or commit hashes in object documentation. Keep cross-object architecture and test evidence separate.

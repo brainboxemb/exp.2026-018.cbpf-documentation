@@ -7,6 +7,8 @@
 
 ::: cbpf.ir.primitives3d.cylinder.CylinderIR
     options:
+      show_source: true
+      show_bases: true
       members: ["half_extents","orientation_frame","to_dict"]
 
 ## Related objects

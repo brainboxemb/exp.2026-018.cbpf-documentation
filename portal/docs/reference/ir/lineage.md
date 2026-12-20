@@ -6,6 +6,9 @@
 ## Python declaration and methods
 
 ::: cbpf.ir.operations.history.Lineage
+    options:
+      show_source: true
+      show_bases: true
 
 ## Related objects
 

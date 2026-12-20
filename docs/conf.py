@@ -3,6 +3,7 @@ author = "BrainboxEmb"
 extensions = [
     "myst_parser",
     "sphinx.ext.autodoc",
+    "sphinx.ext.viewcode",
     "sphinx.ext.napoleon",
     "sphinx_needs",
     "sphinx_test_reports",
@@ -21,6 +22,7 @@ tr_extra_options = ["scenario_id", "backend"]
 needs_fields = {
     "scenario_id": {"schema": {"type": "string"}},
     "backend": {"schema": {"type": "string"}},
+    "python_symbol": {"schema": {"type": "string"}},
 }
 tr_case_id_length = 12
 tr_suite_id_length = 10

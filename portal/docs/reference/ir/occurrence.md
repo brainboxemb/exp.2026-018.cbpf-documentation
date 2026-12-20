@@ -7,6 +7,8 @@
 
 ::: cbpf.ir.component.OccurrenceIR
     options:
+      show_source: true
+      show_bases: true
       members: ["to_dict"]
 
 ## Related objects

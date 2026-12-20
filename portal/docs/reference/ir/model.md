@@ -7,6 +7,8 @@
 
 ::: cbpf.ir.model.ModelIR
     options:
+      show_source: true
+      show_bases: true
       members: ["for_local_plan","to_dict"]
 
 ## Related objects

@@ -1,6 +1,6 @@
 # Object reference
 
-The object reference is the internal counterpart to the public API reference. Each page owns one IR type's contract, actual Python declaration and selected methods, relationships, and available example evidence. The architecture explains how the types work together; the workspace is a separate relationship browser. This initial catalogue covers the twelve IR objects already documented, not the entire library.
+The object reference is the internal counterpart to the public API reference. The Python class and method docstrings own the documentation; the reference pages contain navigation, stable relationship IDs, renderer directives and references to actual examples only. Sphinx viewcode and mkdocstrings show the installed implementation without a manually maintained GitHub source link. The architecture explains how objects cooperate, while the workspace browses relationships. This initial catalogue covers twelve existing IR types; missing class documentation must be improved in Python source, not filled with a second description in Markdown.
 
 ## Model and ownership
 

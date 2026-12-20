@@ -20,8 +20,6 @@ The arrows labelled with field names show references or containment; hollow arro
 :links: IR_MODEL
 
 The compiler loads trusted Python source, collects registered roots or selects the explicit model, and calls the frontend objects' to_ir() methods. ModelIR performs owner and parameter validation. Source compilation does not need a configured CAD runtime.
-
-[Implementation source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cbbf48d7cbce87d3c062305ed4a52414604459f1/src/cbpf/compilation/compiler.py)
 ```
 
 - {doc}`../reference/ir/model`
@@ -47,8 +45,6 @@ The compiler loads trusted Python source, collects registered roots or selects t
 :links: IR_MODEL, IR_SHAPE, IR_BOOLEAN, CMD_SOLID_BOX, CMD_SOLID_CYLINDER
 
 ShapeTranslator lowers supported model roots to an ordered list of PlannedCommand objects. Each step owns a typed native command and optional indices of preceding target and tool results. The pure plan has no observed native body identities. PlannedCommand.bind() resolves those dependencies before execution. For a direct cylindrical cut, the planner can create the box and apply the cylinder directly to the observed receiver, rather than first creating a separate cutter body.
-
-[Implementation source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cbbf48d7cbce87d3c062305ed4a52414604459f1/src/cbpf/backend/solidcraft/translators/plan.py)
 ```
 
 See {doc}`history` for the operation history and {doc}`system` for component and execution boundaries.

@@ -7,6 +7,8 @@
 
 ::: cbpf.ir.extrude.ExtrudeIR
     options:
+      show_source: true
+      show_bases: true
       members: ["bounds","authored_interval","profile_side_extent","to_dict"]
 
 ## Related objects

@@ -7,6 +7,8 @@
 
 ::: cbpf.ir.shape.BooleanIR
     options:
+      show_source: true
+      show_bases: true
       members: ["lineage","origin_coordinates","to_dict"]
 
 ## Related objects

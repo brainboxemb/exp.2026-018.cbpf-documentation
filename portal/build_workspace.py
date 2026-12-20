@@ -4,7 +4,9 @@ Reuse the pinned upstream tree, page renderers, JavaScript and CSS. This file
 contains only CBPF presentation vocabulary and source/evidence references.
 """
 
+import inspect
 import json
+from importlib import import_module
 import runpy
 import shutil
 import subprocess
@@ -95,7 +97,11 @@ def definition(need, needs, doc_revision, bdd_revision):
         content += f"```json\n{captured.read_text().strip()}\n```\n\n"
         content += f"[Download requests]({SITE}evidence/{captured.name})"
     elif kind == "irtype":
-        content += f"\n\n[Complete object reference]({SITE}{need['docname']}/)"
+        module, name = need["python_symbol"].rsplit(".", 1)
+        cls = getattr(import_module(module), name)
+        content = inspect.getdoc(cls) or "No class docstring is present in the pinned source."
+        content += f"\n\n[Complete object reference and source]({SITE}{need['docname']}/)"
+        source = f"{SITE}{need['docname']}/"
     elif kind == "arch":
         content += f"\n\n[Product architecture reference]({SITE}{need['docname']}/)"
     elif kind == "command":

@@ -171,17 +171,29 @@ def test_individual_ir_object_reference():
     irtypes = {key: value for key, value in needs.items() if value["type"] == "irtype"}
     assert irtypes
     for object_id, need in irtypes.items():
+        import inspect
+        from importlib import import_module
+
         docname = need["docname"]
         assert docname.startswith("reference/ir/"), object_id
+        module, name = need["python_symbol"].rsplit(".", 1)
+        cls = getattr(import_module(module), name)
+        docstring = inspect.getdoc(cls)
+        assert docstring
+        assert not need.get("content", "").strip(), object_id
+        assert "github.com/brainboxemb/lib.py.cad.cbpf/blob/" not in (
+            ROOT / "docs" / (docname + ".md")
+        ).read_text()
         for path in (PAGES / f"sphinx/{docname}.html",
                      PAGES / f"mkdocs/{docname}/index.html"):
             page = path.read_text()
             assert need["title"] in page
-            assert "Fields and state" in page and "Invariants" in page
-            assert "Ownership and boundary" in page
+            assert "Python declaration and methods" in page
             assert "Example and verification scope" in page
         derived = (PAGES / f"mkdocs/objects/{object_id}/index.html").read_text()
-        assert "Complete object reference" in derived
+        assert "Complete object reference and source" in derived
+        material = (PAGES / f"mkdocs/{docname}/index.html").read_text()
+        assert "doc-source" in material, object_id
     for slug, symbol in [["model","cbpf.ir.model.ModelIR"],["component","cbpf.ir.component.ComponentIR"],["occurrence","cbpf.ir.component.OccurrenceIR"],["shape","cbpf.ir.shape.ShapeIR"],["box","cbpf.ir.primitives3d.box.BoxIR"],["cylinder","cbpf.ir.primitives3d.cylinder.CylinderIR"],["boolean","cbpf.ir.shape.BooleanIR"],["body-move","cbpf.ir.shape.BodyMoveIR"],["lineage","cbpf.ir.operations.history.Lineage"],["profile-move","cbpf.ir.operations.profile.ProfileMoveIR"],["sketch","cbpf.ir.sketch.SketchIR"],["extrude","cbpf.ir.extrude.ExtrudeIR"]]:
         for path in (PAGES / f"sphinx/reference/ir/{slug}.html",
                      PAGES / f"mkdocs/reference/ir/{slug}/index.html"):

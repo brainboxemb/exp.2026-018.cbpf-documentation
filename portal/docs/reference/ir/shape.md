@@ -7,6 +7,8 @@
 
 ::: cbpf.ir.shape.ShapeIR
     options:
+      show_source: true
+      show_bases: true
       members: ["translated","rotated","positioned","origin_coordinates","to_dict"]
 
 ## Related objects

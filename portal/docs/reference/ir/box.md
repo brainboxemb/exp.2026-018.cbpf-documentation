@@ -7,6 +7,8 @@
 
 ::: cbpf.ir.primitives3d.box.BoxIR
     options:
+      show_source: true
+      show_bases: true
       members: ["half_extents","local_cardinal_half_extents","to_dict"]
 
 ## Related objects

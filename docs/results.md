@@ -44,7 +44,13 @@ The product architecture now has separate system/package, IR, operation history 
 
 ## Individual IR object reference
 
-The twelve existing IR type Needs are moved to individual pages, keeping stable IDs and links. Each page adds an explicit contract (state, invariants, ownership), source-generated class/method documentation, related objects and available compiled examples. The architecture becomes a description of cooperation between types. The Material portal presents a grouped internal Object Reference alongside the public API, and the traceability pages remain a separate derived view. Both renderers use the same authored contract and captured evidence. No new CBPF type or runtime behavior is introduced. This revision is awaiting build verification.
+The twelve existing IR type Needs are moved to individual pages, keeping stable IDs and links. Each page adds an explicit contract (state, invariants, ownership), source-generated class/method documentation, related objects and available compiled examples. The architecture becomes a description of cooperation between types. The Material portal presents a grouped internal Object Reference alongside the public API, and the traceability pages remain a separate derived view. Both renderers use the same authored contract and captured evidence. No new CBPF type or runtime behavior is introduced. [Run 50666890414](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50666890414) failed strict Sphinx on incorrectly quoted needtable filters; no deployment took place.
+
+## Source-owned object documentation
+
+The object reference now uses installed Python class and method docstrings directly. Twelve Markdown pages retain symbol selection, relationship metadata and example references only. The duplicated class contract prose and hardcoded GitHub blob links are removed. Sphinx viewcode and mkdocstrings source display provide access to the actual installed implementation. The workspace obtains the same class docstring with Python inspection and links to the source-bearing reference page. The malformed filter options are quoted correctly.
+
+This experiment still uses the original pinned CBPF revision. Its docstrings vary in completeness; missing fields or invariants must be documented in the owning Python class in the future library rather than recreated in reference Markdown. No changes were made to CBPF production code. Build verification is pending.
 
 ## Next experiments
 

@@ -18,4 +18,4 @@ The Material workspace reuses the existing Event Timing portal UI at a pinned re
 
 Status: initial experiment, not a production tooling selection.
 
-The internal [object reference](docs/reference/index.md) owns the individual IR class contracts; the architecture and interactive graph refer to those same objects.
+The internal [object reference](docs/reference/index.md) renders the individual IR class contracts directly from Python source; the architecture and interactive graph refer to those same objects.

@@ -7,6 +7,8 @@
 
 ::: cbpf.ir.shape.BodyMoveIR
     options:
+      show_source: true
+      show_bases: true
       members: ["lineage","to_dict"]
 
 ## Related objects
