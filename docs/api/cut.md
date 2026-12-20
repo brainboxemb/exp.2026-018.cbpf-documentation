@@ -37,7 +37,7 @@ For this direct primitive cut, the observed native sequence creates the receiver
 :language: json
 ```
 
-[Full native session](../_generated/cut-trace.json) · [Measured body](../_generated/cut-measurement.json)
+{download}`Full native session <../_generated/cut-trace.json>` · {download}`Measured body <../_generated/cut-measurement.json>` · {download}`Stubbed command sequence <../_generated/cut-stub.json>`
 
 (cut-tests)=
 ## Verification

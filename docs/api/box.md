@@ -36,7 +36,7 @@ Native command: `solid.box`. See [SolidCraft command catalog](https://docs.solid
 :language: json
 ```
 
-[Full native session](../_generated/box-trace.json) · [Measured body](../_generated/box-measurement.json)
+{download}`Full native session <../_generated/box-trace.json>` · {download}`Measured body <../_generated/box-measurement.json>` · {download}`Stubbed command sequence <../_generated/box-stub.json>`
 
 (box-tests)=
 ## Verification

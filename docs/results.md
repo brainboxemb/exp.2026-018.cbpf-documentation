@@ -1,0 +1,24 @@
+# Experiment results
+
+## First source-driven build
+
+[CI run 50659314809](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50659314809), commit 4c6fab5.
+
+| Suite | Passed |
+| --- | ---: |
+| Box, stub | 6/6 |
+| Cylinder, stub | 1/1 |
+| Cut, stub | 2/2 |
+| Box, native | 2/2 |
+| Cut, native | 2/2 |
+
+The actual BDD tests passed and the capture hook produced the raw evidence artifact (17 files). Sphinx rendered the site but the strict build failed on one deprecation warning: the test-report extension must be loaded as `sphinx_test_reports` in version 4.1.0. No successful site artifact was published from that run.
+
+The next revision corrects the extension name, includes constructor docstrings, and uses standard Sphinx download links for the raw evidence. Its build result remains to be verified.
+
+## Next experiments
+
+- Review the generated site, including navigation, signatures, test links, images and raw evidence downloads.
+- Deliberately fail one scenario and remove one expected evidence file; verify that neither is presented as a passing verification.
+- Replace the temporary selection-by-scenario-name convention with stable operation/scenario identities using native Gherkin tags and standard JUnit properties.
+- Compare authoring effort with MkDocs + mkdocstrings before selecting production tooling.

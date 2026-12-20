@@ -5,10 +5,12 @@ extensions = [
     "sphinx.ext.autodoc",
     "sphinx.ext.napoleon",
     "sphinx_needs",
-    "sphinxcontrib.test_reports",
+    "sphinx_test_reports",
 ]
 root_doc = "index"
 html_theme = "alabaster"
 exclude_patterns = ["_generated/**"]
 autodoc_typehints = "signature"
 needs_build_json = True
+
+autoclass_content = "both"

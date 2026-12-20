@@ -12,4 +12,6 @@ See [research](docs/research.md) for the comparison with BOSL2, OpenSCAD DocsGen
 
 The initial candidate is Sphinx with MyST, autodoc and Sphinx-Test-Reports. A single CI workflow obtains the pinned BDD sources, runs the actual tests, captures representative outputs and builds the documentation. It uploads the site and raw evidence for review. No Pages deployment is assumed until the site is reviewed.
 
+See [experiment results](docs/results.md) for observed runs and remaining checks.
+
 Status: initial experiment, not a production tooling selection.
