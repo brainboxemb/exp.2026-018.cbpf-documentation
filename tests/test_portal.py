@@ -193,7 +193,7 @@ def test_individual_ir_object_reference():
         derived = (PAGES / f"mkdocs/objects/{object_id}/index.html").read_text()
         assert "Complete object reference and source" in derived
         material = (PAGES / f"mkdocs/{docname}/index.html").read_text()
-        assert "doc-source" in material, object_id
+        assert "Source code in" in material, object_id
     for slug, symbol in [["model","cbpf.ir.model.ModelIR"],["component","cbpf.ir.component.ComponentIR"],["occurrence","cbpf.ir.component.OccurrenceIR"],["shape","cbpf.ir.shape.ShapeIR"],["box","cbpf.ir.primitives3d.box.BoxIR"],["cylinder","cbpf.ir.primitives3d.cylinder.CylinderIR"],["boolean","cbpf.ir.shape.BooleanIR"],["body-move","cbpf.ir.shape.BodyMoveIR"],["lineage","cbpf.ir.operations.history.Lineage"],["profile-move","cbpf.ir.operations.profile.ProfileMoveIR"],["sketch","cbpf.ir.sketch.SketchIR"],["extrude","cbpf.ir.extrude.ExtrudeIR"]]:
         for path in (PAGES / f"sphinx/reference/ir/{slug}.html",
                      PAGES / f"mkdocs/reference/ir/{slug}/index.html"):
@@ -201,3 +201,19 @@ def test_individual_ir_object_reference():
     for slug in ("box", "cylinder", "cut"):
         page = (PAGES / f"mkdocs/api/{slug}/index.html").read_text()
         assert "Internal representation" in page and "reference/ir/" in page
+
+
+def test_demo_docstrings_are_rendered():
+    from demo_ir import DemoBoxIR
+
+    for path in (PAGES / "sphinx/reference/ir/demo.html",
+                 PAGES / "mkdocs/reference/ir/demo/index.html"):
+        page = path.read_text()
+        assert 'id="demo_ir.DemoBoxIR"' in page
+        assert "Describe a rectangular solid independently of a CAD backend." in page
+        assert "Positive dimension along X" in page
+        assert "Calculate the volume from the authored dimensions." in page
+        assert "Relative displacement along X in mm." in page
+        assert "not an approved CBPF IR design" in page
+        assert "6000" in page
+    assert DemoBoxIR(10, 20, 30).volume() == 6000

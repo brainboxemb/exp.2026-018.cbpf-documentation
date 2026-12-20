@@ -25,6 +25,7 @@ plugins:
   - mkdocstrings:
       handlers:
         python:
+          paths: ['.']
           options:
             show_root_heading: true
             show_root_full_path: false
@@ -60,6 +61,7 @@ nav:
           - Cut: api/cut.md
   - Object Reference:
       - Overview: reference/index.md
+      - Documentation demo: reference/ir/demo.md
       - Model and ownership:
           - ModelIR: reference/ir/model.md
           - ComponentIR: reference/ir/component.md

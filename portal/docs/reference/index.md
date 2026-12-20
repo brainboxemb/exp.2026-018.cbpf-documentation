@@ -25,3 +25,7 @@ The object reference is the internal counterpart to the public API reference. Th
 - [ProfileMoveIR](ir/profile-move.md)
 - [SketchIR](ir/sketch.md)
 - [ExtrudeIR](ir/extrude.md)
+
+## Documentation demonstration
+
+- [DemoBoxIR — source-owned documentation](ir/demo.md)

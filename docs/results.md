@@ -50,7 +50,11 @@ The twelve existing IR type Needs are moved to individual pages, keeping stable 
 
 The object reference now uses installed Python class and method docstrings directly. Twelve Markdown pages retain symbol selection, relationship metadata and example references only. The duplicated class contract prose and hardcoded GitHub blob links are removed. Sphinx viewcode and mkdocstrings source display provide access to the actual installed implementation. The workspace obtains the same class docstring with Python inspection and links to the source-bearing reference page. The malformed filter options are quoted correctly.
 
-This experiment still uses the original pinned CBPF revision. Its docstrings vary in completeness; missing fields or invariants must be documented in the owning Python class in the future library rather than recreated in reference Markdown. No changes were made to CBPF production code. Build verification is pending.
+This experiment still uses the original pinned CBPF revision. Its docstrings vary in completeness; missing fields or invariants must be documented in the owning Python class in the future library rather than recreated in reference Markdown. No changes were made to CBPF production code. Run 50667384137 built both sites, but the portal check expected a CSS class that the pinned mkdocstrings template does not emit. The native source disclosure uses the summary text 'Source code in'; the check now follows that template.
+
+## Standalone documentation demo
+
+DemoBoxIR in demo_ir.py is a deliberately small, backend-free class with typed attributes, invariants, method contracts and executable docstring examples. Both renderers read this source, using their normal autodoc features. The class is listed separately in the object reference and traceability graph. Python doctest executes its example. No CBPF production type or successor design has changed.
 
 ## Next experiments
 

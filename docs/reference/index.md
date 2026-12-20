@@ -41,3 +41,11 @@ ir/profile-move
 ir/sketch
 ir/extrude
 ```
+
+## Documentation demonstration
+
+```{toctree}
+:maxdepth: 1
+
+ir/demo
+```
