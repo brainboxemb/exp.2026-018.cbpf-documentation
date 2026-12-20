@@ -2,7 +2,8 @@
 
 ## Python API
 
-```{autoclass} cbpf.Box
+```{eval-rst}
+.. autoclass:: cbpf.Box
 ```
 
 ```{spec} Rectangular solid

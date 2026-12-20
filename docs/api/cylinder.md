@@ -2,7 +2,8 @@
 
 ## Python API
 
-```{autoclass} cbpf.Cylinder
+```{eval-rst}
+.. autoclass:: cbpf.Cylinder
 ```
 
 ```{spec} Cylindrical solid

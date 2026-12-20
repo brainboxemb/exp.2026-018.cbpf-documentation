@@ -14,7 +14,9 @@
 
 The actual BDD tests passed and the capture hook produced the raw evidence artifact (17 files). Sphinx rendered the site but the strict build failed on one deprecation warning: the test-report extension must be loaded as `sphinx_test_reports` in version 4.1.0. No successful site artifact was published from that run.
 
-The next revision corrects the extension name, includes constructor docstrings, and uses standard Sphinx download links for the raw evidence. Its build result remains to be verified.
+The next revision corrects the extension name, includes constructor docstrings, and uses standard Sphinx download links for the raw evidence. [CI run 50659482711](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50659482711), commit 03217a2, passed all 13 scenarios and the strict Sphinx build. It produced both the documentation site and raw evidence artifacts.
+
+The downloaded site was inspected: all local file links resolve, the generated PNGs are 800 × 600 pixels, five JUnit reports contain 13/13 passing scenarios, and the exported Needs graph contains 26 objects including all five report-to-spec links. However, the rendered API signatures were printed as raw reStructuredText in the MyST pages rather than registered Python-domain objects. A green documentation build alone did not catch this. The next revision wraps the autodoc directives in standard MyST `eval-rst` blocks and checks for the actual Python-domain anchors and expected report coverage in CI.
 
 ## Next experiments
 

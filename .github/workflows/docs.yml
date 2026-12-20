@@ -61,6 +61,12 @@ jobs:
           python -m pytest -p capture_evidence tests/test_features.py -m native -k 'create_a_plate_with' --junitxml="$EVIDENCE_DIR/cut-native.xml"
       - name: Build strict documentation
         run: python -m sphinx -W --keep-going -b html docs _build/html
+      - name: Verify generated API anchors and report coverage
+        run: |
+          grep -Fq 'id="cbpf.Box"' _build/html/api/box.html
+          grep -Fq 'id="cbpf.Cylinder"' _build/html/api/cylinder.html
+          grep -Fq 'id="cbpf.frontend.bodies.shape.Shape.__sub__"' _build/html/api/cut.html
+          jq -e '[.versions[.current_version].needs[] | select(.type == "testfile")] | length == 5 and (map(.cases) | add) == 13 and all(.[]; .passed == .cases and .failed == 0 and .errors == 0 and .skipped == 0)' _build/html/needs.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

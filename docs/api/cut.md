@@ -4,7 +4,8 @@
 
 The subtraction operator removes material from the left-hand solid using the right-hand solid as a tool.
 
-```{automethod} cbpf.frontend.bodies.shape.Shape.__sub__
+```{eval-rst}
+.. automethod:: cbpf.frontend.bodies.shape.Shape.__sub__
 ```
 
 ```{spec} Boolean subtraction
