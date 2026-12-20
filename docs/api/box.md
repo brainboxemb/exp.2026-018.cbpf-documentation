@@ -55,7 +55,7 @@ Additional cases verify placement, dimensions and invalid input. The table below
 
 ```{needtable}
 :filter: type == "testcase" and "SPEC_BOX" in links and backend == "stub"
-:columns: id, scenario_id, case_name, result
+:columns: id, scenario_id, case, result
 :sort: scenario_id
 ```
 
@@ -63,6 +63,6 @@ Additional cases verify placement, dimensions and invalid input. The table below
 
 ```{needtable}
 :filter: type == "testcase" and "SPEC_BOX" in links and backend == "native"
-:columns: id, scenario_id, case_name, result
+:columns: id, scenario_id, case, result
 :sort: scenario_id
 ```

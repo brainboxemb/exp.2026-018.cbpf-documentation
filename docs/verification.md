@@ -35,7 +35,7 @@ Links in the last column lead to actual executed test cases. The native Cylinder
 
 ```{needtable}
 :filter: type == "testcase"
-:columns: id, scenario_id, case_name, backend, result, links
+:columns: id, scenario_id, case, backend, result, links
 :sort: scenario_id
 ```
 

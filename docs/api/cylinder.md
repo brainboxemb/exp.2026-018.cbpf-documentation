@@ -35,7 +35,7 @@ Native command: `solid.cylinder`. The output below was captured at the native ho
 
 ```{needtable}
 :filter: type == "testcase" and "SPEC_CYLINDER" in links and backend == "stub"
-:columns: id, scenario_id, case_name, result
+:columns: id, scenario_id, case, result
 :sort: scenario_id
 ```
 

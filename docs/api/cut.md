@@ -61,7 +61,7 @@ For this direct primitive cut, the observed native sequence creates the receiver
 
 ```{needtable}
 :filter: type == "testcase" and "SPEC_CUT" in links and backend == "stub"
-:columns: id, scenario_id, case_name, result
+:columns: id, scenario_id, case, result
 :sort: scenario_id
 ```
 
@@ -76,6 +76,6 @@ For this direct primitive cut, the observed native sequence creates the receiver
 
 ```{needtable}
 :filter: type == "testcase" and "SPEC_CUT" in links and backend == "native"
-:columns: id, scenario_id, case_name, result
+:columns: id, scenario_id, case, result
 :sort: scenario_id
 ```

@@ -61,22 +61,7 @@ jobs:
           grep -Fq 'id="cbpf.Box"' _build/html/api/box.html
           grep -Fq 'id="cbpf.Cylinder"' _build/html/api/cylinder.html
           grep -Fq 'id="cbpf.frontend.bodies.shape.Shape.__sub__"' _build/html/api/cut.html
-          jq -e '[.versions[.current_version].needs[] | select(.type == "testfile")] | length == 2 and (map(.cases) | add) == 13 and all(.[]; .passed == .cases and .failed == 0 and .errors == 0 and .skipped == 0)' _build/html/needs.json
-          jq -e '
-            [.versions[.current_version].needs[] | select(.type == "testcase")] as $cases |
-            ($cases | length) == 13 and
-            all($cases[]; (.scenario_id | startswith("CASE_")) and
-              (.backend == "stub" or .backend == "native") and
-              ([.links[] | select(startswith("SPEC_"))] | length) == 1 and
-              .result == "passed") and
-            ([$cases[] | select(.links | index("SPEC_BOX"))] | length) == 8 and
-            ([$cases[] | select(.links | index("SPEC_CYLINDER"))] | length) == 1 and
-            ([$cases[] | select(.links | index("SPEC_CUT"))] | length) == 4 and
-            ([$cases[] | select(.backend == "native" and (.links | index("SPEC_CYLINDER")))] | length) == 0
-          ' _build/html/needs.json
-          for operation in box cylinder cut; do
-            grep -Fq 'CASE_' "_build/html/api/$operation.html"
-          done
+          python -m pytest -q tests/test_documentation.py
       - name: Challenge documentation with failed and missing test evidence
         shell: bash
         run: |
