@@ -11,7 +11,7 @@ A reader starts at a public API operation and can navigate directly to its Solid
 | API signature and behavior | CBPF Python source and docstrings | Sphinx autodoc + Napoleon |
 | Expected behavior | Experiment 017 Gherkin | MyST/Sphinx literalinclude, original source retained |
 | Native command contract | SolidCraft external documentation, pinned engine | Link to external docs; versioned observed command trace |
-| Observed command sequence | Stubbed callback / real native session | Small pytest-bdd capture hook |
+| Observed command sequence | Stubbed callback / real native session | Execution-phase trace boundaries and small pytest-bdd capture hook |
 | CAD image and measurements | Same native scenario session | Existing SolidCraft screenshot and measure APIs |
 | Test result | Actual JUnit XML | Sphinx-Test-Reports |
 | Navigation and relationship | A short API operation page | Sphinx toctree, cross-references, Needs links |
@@ -61,6 +61,12 @@ A scenario owns a `@SPEC_...` tag and a `@CASE_...` tag. The BDD adapter exports
 The optional `@example` tag selects the representative executed model for output capture. Capture filenames derive from the owning specification, not a scenario title. Source excerpts use the stable case tag rather than the human-readable scenario name. Adding an ordinary scenario for an existing API requires no documentation or CI changes. A small pytest acceptance test compares the actual JUnit cases with the generated Needs graph and checks reverse links and rendered API table links; the expected count comes from the executed report, not a fixed number. Adding an API still requires its public reference page and navigation entry. One representative example per operation and backend is supported in this slice.
 
 [Native property mapping documentation](https://sphinx-test-reports.readthedocs.io/en/latest/configuration.html#tr-property-link-types) describes the extension feature used here.
+
+## Native output versus verification
+
+The BDD native observation marks the trace immediately before and after Forge.execute(), before Forge.measure(). The documentation capture separates that interval from later test requests, preserving all native tools (including CBPF's own inspection requests). Negotiation and setup are retained only in the session trace. Screenshot capture is a subsequent publication action and is not included in the verification trace. The API page shows the CBPF output separately from verification requests, observed body measurements and JUnit results.
+
+This separation must not depend on filtering command names: a CBPF fillet or chamfer may require its own topology queries.
 
 ## Acceptance criteria
 

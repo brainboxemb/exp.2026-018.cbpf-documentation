@@ -29,15 +29,15 @@ The following example is the actual executable native scenario, included directl
 ```
 
 (box-backend)=
-## SolidCraft output
+## CBPF output to SolidCraft
 
-Native command: `solid.box`. See [SolidCraft command catalog](https://docs.solidcraft.io/guide/mcp.html) for the external interface. The JSON below is observed in the real native session; it is not the expected test data.
+Native command: `solid.box`. See [SolidCraft command catalog](https://docs.solidcraft.io/guide/mcp.html) for the external interface. The JSON below contains only requests sent during CBPF model execution, before test inspection.
 
 ```{literalinclude} ../_generated/box-native.json
 :language: json
 ```
 
-{download}`Full native session <../_generated/box-trace.json>` · {download}`Measured body <../_generated/box-measurement.json>` · {download}`Stubbed command sequence <../_generated/box-stub.json>`
+{download}`Session trace through verification <../_generated/box-trace.json>` · {download}`Execution boundaries <../_generated/box-phases.json>` · {download}`Stubbed command sequence <../_generated/box-stub.json>`
 
 (box-tests)=
 ## Verification
@@ -60,6 +60,19 @@ Additional cases verify placement, dimensions and invalid input. The table below
 ```
 
 ### Native SolidCraft
+
+#### Verification commands
+
+These requests are sent by the testsuite after CBPF has finished building the model. The screenshot is a separate publication action.
+
+```{literalinclude} ../_generated/box-verification.json
+:language: json
+```
+
+#### Verification results
+
+{download}`Measured body <../_generated/box-measurement.json>`. The executed scenario results are listed below.
+
 
 ```{needtable}
 :filter: type == "testcase" and "SPEC_BOX" in links and backend == "native"

@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: brainboxemb/exp.2026-017.cbpf-bdd
-          ref: 2ae2799962facb17b2295e312218015dc1bf88e0
+          ref: 751dbae79da5a268f416e7077d015ff5810b83df
           path: _bdd
           persist-credentials: false
       - uses: actions/setup-python@v5

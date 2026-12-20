@@ -2,7 +2,7 @@
 
 - The purpose is to evaluate documentation, not replace CBPF or its test framework.
 - Use the actual pinned public Python API, original executable Gherkin, observed SolidCraft commands, native CAD output and actual JUnit results.
-- Keep expected behavior separate from observed output. Do not copy test specifications or API signatures into documentation.
+- Keep expected behavior separate from observed output. Separate CBPF execution from testsuite inspection by trace boundaries, never by command-name filtering. Do not copy test specifications or API signatures into documentation.
 - Prefer Sphinx/MyST and existing extensions over custom generators, parsers or navigation frameworks.
 - Keep any evidence capture adapter small and independent of the documentation renderer.
 - An absent or failed test is never presented as a pass. Record the source revision, CAD version and run.

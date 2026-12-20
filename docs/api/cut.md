@@ -30,15 +30,15 @@ Remove the tool's intersecting volume from the receiver while preserving the int
 ```
 
 (cut-backend)=
-## SolidCraft output
+## CBPF output to SolidCraft
 
-For this direct primitive cut, the observed native sequence creates the receiver with `solid.box` and applies `solid.cylinder` with operation `cut`. Other Boolean compositions may use different command sequences.
+For this direct primitive cut, the observed native sequence creates the receiver with `solid.box` and applies `solid.cylinder` with operation `cut`. Other Boolean compositions may use different command sequences. Only requests sent during CBPF model execution are shown here.
 
 ```{literalinclude} ../_generated/cut-native.json
 :language: json
 ```
 
-{download}`Full native session <../_generated/cut-trace.json>` · {download}`Measured body <../_generated/cut-measurement.json>` · {download}`Stubbed command sequence <../_generated/cut-stub.json>`
+{download}`Session trace through verification <../_generated/cut-trace.json>` · {download}`Execution boundaries <../_generated/cut-phases.json>` · {download}`Stubbed command sequence <../_generated/cut-stub.json>`
 
 (cut-tests)=
 ## Verification
@@ -66,6 +66,19 @@ For this direct primitive cut, the observed native sequence creates the receiver
 ```
 
 ### Native SolidCraft
+
+#### Verification commands
+
+These requests are sent by the testsuite after CBPF has finished building the model. The screenshot is a separate publication action.
+
+```{literalinclude} ../_generated/cut-verification.json
+:language: json
+```
+
+#### Verification results
+
+{download}`Measured body <../_generated/cut-measurement.json>`. The executed scenario results are listed below.
+
 
 ```{literalinclude} ../../_bdd/features/solidcraft_geometry.feature
 :language: gherkin

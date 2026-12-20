@@ -46,3 +46,57 @@ def test_junit_cases_and_api_links_are_preserved():
             assert f'#{case["id"]}' in page.read_text(), (link, case["id"])
 
     assert actual == expected
+
+
+def test_native_output_is_split_at_execution_boundary():
+    for path in sorted(EVIDENCE.glob("*-phases.json")):
+        name = path.name.removesuffix("-phases.json")
+        boundaries = json.loads(path.read_text())
+        trace = json.loads((EVIDENCE / f"{name}-trace.json").read_text())
+        start = boundaries["execution_start"]
+        end = boundaries["execution_end"]
+        assert 0 <= start < end < len(trace) == boundaries["verification_end"]
+
+        def observed_requests(entries):
+            result = []
+            for entry in entries:
+                request = entry.get("request", {})
+                if request.get("method") == "tools/call":
+                    params = request["params"]
+                    result.append(params["arguments"] if params["name"] == "execute"
+                                  else {"tool": params["name"], "arguments": params["arguments"]})
+            return result
+
+        output = json.loads((EVIDENCE / f"{name}-native.json").read_text())
+        verification = json.loads((EVIDENCE / f"{name}-verification.json").read_text())
+        assert output == observed_requests(trace[start:end])
+        assert verification == observed_requests(trace[end:])
+        assert verification, name
+
+    # Independent reference cases: these are known primitive operations.
+    # This is not a general denylist for CBPF's own inspection requests.
+    box = json.loads((EVIDENCE / "box-native.json").read_text())
+    assert [call["command"] for call in box] == ["solid.box"]
+    assert box[0]["params"]["length"] == 10
+    cut = json.loads((EVIDENCE / "cut-native.json").read_text())
+    assert [call["command"] for call in cut] == ["solid.box", "solid.cylinder"]
+    assert cut[1]["params"]["operation"] == "cut"
+    for name in ("box", "cut"):
+        checks = json.loads((EVIDENCE / f"{name}-verification.json").read_text())
+        assert any(call.get("command") == "model.faces" for call in checks)
+        assert any(call.get("tool") == "measure" for call in checks)
+    assert any(call.get("command") == "view.pick" for call in checks)
+
+
+def test_native_requests_preserve_reads_in_cbpf_phase():
+    from capture_evidence import native_requests
+
+    requests = [
+        {"request": {"method": "tools/call", "params": {
+            "name": "execute", "arguments": {"command": command, "params": {}}
+        }}}
+        for command in ("solid.box", "model.faces", "solid.chamfer")
+    ]
+    assert [call["command"] for call in native_requests(requests)] == [
+        "solid.box", "model.faces", "solid.chamfer"
+    ]
