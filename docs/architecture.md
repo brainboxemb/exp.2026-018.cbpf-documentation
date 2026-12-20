@@ -66,7 +66,7 @@ The current reference slice uses explicit file/section references and per-operat
 | AC04 | Observed commands are captured during actual integration tests; native images and measurements come from those native sessions. |
 | AC05 | Actual JUnit results are imported and linked to the relevant operation. Missing native coverage is explicit. |
 | AC06 | The run records CBPF, BDD and runtime revisions and uploads both the site and raw evidence. |
-| AC07 | A deliberate failure and missing evidence cannot be displayed as a passing verification. Test this in the next phase. |
+| AC07 | A deliberate failure and missing evidence cannot be displayed as a passing verification. Check with an isolated failing JUnit report and a missing-report strict build. |
 | AC08 | Compare authoring effort and scaling for new operations, including stable scenario IDs and automated reverse indices. |
 
 No production adoption is implied by implementing the reference slice. Review the rendered site and test the remaining acceptance criteria before selecting a tool.
