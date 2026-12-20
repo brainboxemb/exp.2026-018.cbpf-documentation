@@ -28,8 +28,9 @@ jobs:
           cache-dependency-path: |
             _bdd/requirements.txt
             requirements-docs.txt
+            requirements-mkdocs.txt
       - name: Install pinned dependencies
-        run: python -m pip install -r _bdd/requirements.txt -r requirements-docs.txt
+        run: python -m pip install -r _bdd/requirements.txt -r requirements-docs.txt -r requirements-mkdocs.txt
       - name: Prepare evidence and pinned CAD runtime
         run: |
           mkdir -p docs/_generated
@@ -87,6 +88,19 @@ jobs:
           test "$status" -ne 0
           grep -F 'stub.xml' "$RUNNER_TEMP/missing-evidence.log"
           grep -E 'WARNING|ERROR' "$RUNNER_TEMP/missing-evidence.log"
+      - name: Build independent Material documentation
+        run: |
+          mkdir -p portal/docs/evidence
+          cp docs/_generated/* portal/docs/evidence/
+          cp _build/html/needs.json portal/docs/evidence/
+          python -m mkdocs build --strict
+      - name: Assemble and verify both Pages views
+        run: |
+          mkdir -p _build/pages/sphinx _build/pages/mkdocs
+          cp landing/index.html _build/pages/
+          cp -a _build/html/. _build/pages/sphinx/
+          cp -a _build/mkdocs/. _build/pages/mkdocs/
+          python -m pytest -q tests/test_portal.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -105,7 +119,7 @@ jobs:
         if: success()
         with:
           name: documentation-site
-          path: _build/html/
+          path: _build/pages/
       - name: Upload GitHub Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3

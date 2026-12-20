@@ -24,11 +24,15 @@ The verified HTML is published from MAIN only, after the documentation tests and
 
 ## Execution and inspection separation
 
-The previous native output contained both CBPF modeling requests and test inspection requests. The BDD observation now records the execution interval before geometry measurement, and the documentation captures execution and verification separately. Box and Cut acceptance tests check the exact modeling sequence and the actual later inspection requests. A separate unit test ensures topology queries inside CBPF execution are retained. The next build must verify this separation.
+The previous native output contained both CBPF modeling requests and test inspection requests. The BDD observation now records the execution interval before geometry measurement, and the documentation captures execution and verification separately. Box and Cut acceptance tests check the exact modeling sequence and the actual later inspection requests. A separate unit test ensures topology queries inside CBPF execution are retained. [CI run 50662446699](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50662446699) passed both test suites, all three documentation checks, evidence challenges and Pages deployment.
+
+## Side-by-side documentation experiment
+
+The next revision builds Sphinx and MkDocs Material separately from the same evidence and publishes a static landing page. MkDocs uses mkdocstrings for API signatures and standard macros/snippets for the shared graph and evidence. The first Material build and publication are pending. The interactive comparison workspace is not yet part of this revision.
 
 ## Next experiments
 
 - Perform a browser-based visual review of the generated site.
 - [CI run 50659974102](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50659974102) passed the deliberate failure and missing-report challenges. The successful site and original reports were preserved.
 - Stable Gherkin identities are implemented in Experiment 017 and passed its [CI run 50660596225](https://github.com/brainboxemb/exp.2026-017.cbpf-bdd/actions/runs/50660596225). Experiment 018 now imports two JUnit reports instead of five, maps properties through native Sphinx-Test-Reports configuration and uses filtered operation tables. The first tagged build ([run 50661202627](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50661202627)) passed all 13 scenarios but stopped on the deprecated Sphinx-Needs configuration option. The following revision uses typed needs_fields and checks the imported cases and reverse links against actual JUnit testcase metadata, instead of hardcoded scenario counts. [CI run 50661424400](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50661424400) passed the strict build and evidence checks.
-- Compare authoring effort with MkDocs + mkdocstrings before selecting production tooling.
+- Review both views and compare authoring effort. Evaluate reuse of the Event Timing workspace without introducing a second graph model.

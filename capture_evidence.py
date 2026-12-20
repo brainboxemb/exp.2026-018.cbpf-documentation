@@ -37,6 +37,11 @@ def pytest_bdd_after_scenario(request, feature, scenario):
     assert not (output / f"{name}-{kind}.json").exists(), (
         f"Duplicate representative {kind} example for {name}"
     )
+    # Reuse the exact authored expression of the executed representative scenario.
+    expression = request.getfixturevalue("expression")
+    (output / f"{name}-{kind}.py").write_text(
+        f"from cbpf import Box, Cylinder\n\nmodel = {expression}\n", encoding="utf-8"
+    )
     if kind == "stub":
         check = request.getfixturevalue("command_check")
         write_json(output / f"{name}-stub.json", check.commands)

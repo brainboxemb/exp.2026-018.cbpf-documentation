@@ -68,6 +68,12 @@ The BDD native observation marks the trace immediately before and after Forge.ex
 
 This separation must not depend on filtering command names: a CBPF fillet or chamfer may require its own topology queries.
 
+## Two presentation views
+
+Both sites consume the same single test execution, evidence directory and pinned library. Sphinx is the existing standard reference and builds the Needs export. MkDocs Material independently renders the API using mkdocstrings and uses a shared Jinja presentation partial and the standard macros/snippets plugins to present the same evidence and Needs relationships. Neither the CAD engine nor the test suite runs a second time for MkDocs.
+
+The Pages root is a small static landing page. The two sites live below `/sphinx/` and `/mkdocs/`; separate build directories prevent either from replacing the other. The Event Timing reference uses MkDocs Material, native MyST/Sphinx-Needs, tool.eng-docs graph normalization and a project-local workspace. The initial comparison intentionally does not copy the domain-specific workspace generator. A subsequent experiment should evaluate extracting or reusing its generic presentation parts against the CBPF graph.
+
 ## Acceptance criteria
 
 | ID | Criterion |
