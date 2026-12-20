@@ -52,9 +52,15 @@ Pinned CBPF source             Pinned BDD feature files
               HTML site + raw evidence
 ```
 
-This experiment uses the existing BDD scenarios, selected with standard pytest markers and name filters. There is no custom parser, site generator or test runner. The capture hook records a representative scenario for each operation; the remaining cases still contribute actual JUnit evidence. For Cylinder, no native standalone test exists in the pinned source, so no standalone native render or pass is claimed.
+This experiment uses the existing BDD scenarios, selected with two standard pytest backend markers. There is no custom parser, site generator or test runner. The capture hook records a representative scenario for each operation; the remaining cases still contribute actual JUnit evidence. For Cylinder, no native standalone test exists in the pinned source, so no standalone native render or pass is claimed.
 
-The current reference slice uses explicit file/section references and per-operation selection. Scaling to hundreds of APIs will require stable operation/scenario IDs and a standard mechanism for linking JUnit properties; do not treat manually maintained name filters as the final architecture.
+## Stable traceability
+
+A scenario owns a `@SPEC_...` tag and a `@CASE_...` tag. The BDD adapter exports both as standard JUnit testcase properties. Sphinx-Test-Reports maps the `verifies` property directly to Sphinx-Needs links and imports the scenario ID and backend as fields. The two report files are imported once on the verification page; each API page displays a filtered table. An outline can retain several distinct execution results under one scenario ID.
+
+The optional `@example` tag selects the representative executed model for output capture. Capture filenames derive from the owning specification, not a scenario title. Source excerpts use the stable case tag rather than the human-readable scenario name. Adding an ordinary scenario for an existing API requires no documentation or CI changes. Adding an API still requires its public reference page and navigation entry. One representative example per operation and backend is supported in this slice.
+
+[Native property mapping documentation](https://sphinx-test-reports.readthedocs.io/en/latest/configuration.html#tr-property-link-types) describes the extension feature used here.
 
 ## Acceptance criteria
 

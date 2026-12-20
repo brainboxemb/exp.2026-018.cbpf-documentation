@@ -2,30 +2,48 @@
 
 The test specifications are executed by pytest-bdd. Behave is compared in Experiment 017; this documentation prototype does not select the final BDD runner.
 
-## Coverage by operation
+The two JUnit files are imported once. Sphinx-Test-Reports uses each testcase's `verifies` property to link it to the API specification. The API pages filter these same objects; they do not maintain individual test lists.
 
-| Operation | Integration evidence |
-| --- | --- |
-| Box | {ref}`box-tests` |
-| Cylinder | {ref}`cylinder-tests` — stub only |
-| Boolean Cut | {ref}`cut-tests` |
-
-## Imported results
+## Coverage by specification
 
 ```{needtable}
-:filter: type == "testfile"
-:columns: id, title, cases, passed, failed, errors, skipped
+:filter: type == "spec"
+:columns: id, title, links_back
 ```
 
-The report values above come from the JUnit files generated during this build. A missing native cylinder test is a coverage gap, not a passing result.
+Links in the last column lead to actual executed test cases. The native Cylinder test is still absent; it is not counted as passed.
 
-## Raw reports
+## Stubbed integration
 
-- Box: {download}`stubbed JUnit <_generated/box-stub.xml>` and {download}`native JUnit <_generated/box-native.xml>`.
-- Cylinder: {download}`stubbed JUnit <_generated/cylinder-stub.xml>`; no standalone native test.
-- Cut: {download}`stubbed JUnit <_generated/cut-stub.xml>` and {download}`native JUnit <_generated/cut-native.xml>`.
+```{test-file} Stubbed integration
+:id: TF_STUB
+:file: _generated/stub.xml
+:auto_suites:
+:auto_cases:
+```
 
-## Build provenance
+## Native SolidCraft integration
+
+```{test-file} Native SolidCraft integration
+:id: TF_NATIVE
+:file: _generated/native.xml
+:auto_suites:
+:auto_cases:
+```
+
+## All executed test cases
+
+```{needtable}
+:filter: type == "testcase"
+:columns: id, scenario_id, case_name, backend, result, links
+:sort: scenario_id
+```
+
+An outline shares its stable scenario ID across rows; the report retains distinct testcase objects for the individual parameter combinations.
+
+## Raw reports and provenance
+
+{download}`Stubbed JUnit <_generated/stub.xml>` · {download}`Native JUnit <_generated/native.xml>`
 
 ```{literalinclude} _generated/provenance.txt
 :language: text

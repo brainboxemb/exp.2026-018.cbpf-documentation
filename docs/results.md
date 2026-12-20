@@ -20,11 +20,11 @@ The downloaded site was inspected: all local file links resolve, the generated P
 
 ## Pages publication
 
-The verified HTML is published from MAIN only, after the documentation tests and evidence challenges succeed. The standard GitHub Pages deployment is a separate job; its initial execution is pending.
+The verified HTML is published from MAIN only, after the documentation tests and evidence challenges succeed. The standard GitHub Pages deployment is a separate job; [CI run 50660685946](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50660685946) completed both the documentation and deployment jobs successfully. Direct browser reachability was not independently confirmed.
 
 ## Next experiments
 
 - Perform a browser-based visual review of the generated site.
 - [CI run 50659974102](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50659974102) passed the deliberate failure and missing-report challenges. The successful site and original reports were preserved.
-- Replace the temporary selection-by-scenario-name convention with stable operation/scenario identities using native Gherkin tags and standard JUnit properties.
+- Stable Gherkin identities are implemented in Experiment 017 and passed its [CI run 50660596225](https://github.com/brainboxemb/exp.2026-017.cbpf-bdd/actions/runs/50660596225). Experiment 018 now imports two JUnit reports instead of five, maps properties through native Sphinx-Test-Reports configuration and uses filtered operation tables. Verify the new build and challenge results before accepting this change.
 - Compare authoring effort with MkDocs + mkdocstrings before selecting production tooling.

@@ -14,3 +14,10 @@ autodoc_typehints = "signature"
 needs_build_json = True
 
 autoclass_content = "both"
+
+# Import JUnit metadata using the extension's native field/link support.
+tr_property_link_types = {"verifies": "links"}
+tr_extra_options = ["scenario_id", "backend"]
+needs_extra_options = ["scenario_id", "backend"]
+tr_case_id_length = 12
+tr_suite_id_length = 10

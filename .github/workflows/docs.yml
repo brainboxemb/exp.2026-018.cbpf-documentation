@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: brainboxemb/exp.2026-017.cbpf-bdd
-          ref: 08b3ba6290418220457928d33a39ac76d9d2cdfb
+          ref: 2ae2799962facb17b2295e312218015dc1bf88e0
           path: _bdd
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -50,15 +50,10 @@ jobs:
           } > docs/_generated/provenance.txt
       - name: Stubbed command integration
         working-directory: _bdd
-        run: |
-          python -m pytest -p capture_evidence tests/test_features.py -m stub -k 'create_a_box or verify_centered_box_placement_and_defaults or reject_an_invalid_box' --junitxml="$EVIDENCE_DIR/box-stub.xml"
-          python -m pytest -p capture_evidence tests/test_features.py -m stub -k 'create_a_cylinder' --junitxml="$EVIDENCE_DIR/cylinder-stub.xml"
-          python -m pytest -p capture_evidence tests/test_features.py -m stub -k 'create_a_plate_with' --junitxml="$EVIDENCE_DIR/cut-stub.xml"
+        run: python -m pytest -p capture_evidence tests/test_features.py -m stub --junitxml="$EVIDENCE_DIR/stub.xml"
       - name: Real SolidCraft integration
         working-directory: _bdd
-        run: |
-          python -m pytest -p capture_evidence tests/test_features.py -m native -k 'create_a_box or verify_centered_placement' --junitxml="$EVIDENCE_DIR/box-native.xml"
-          python -m pytest -p capture_evidence tests/test_features.py -m native -k 'create_a_plate_with' --junitxml="$EVIDENCE_DIR/cut-native.xml"
+        run: python -m pytest -p capture_evidence tests/test_features.py -m native --junitxml="$EVIDENCE_DIR/native.xml"
       - name: Build strict documentation
         run: python -m sphinx -W --keep-going -d _build/doctrees -b html docs _build/html
       - name: Verify generated API anchors and report coverage
@@ -66,15 +61,30 @@ jobs:
           grep -Fq 'id="cbpf.Box"' _build/html/api/box.html
           grep -Fq 'id="cbpf.Cylinder"' _build/html/api/cylinder.html
           grep -Fq 'id="cbpf.frontend.bodies.shape.Shape.__sub__"' _build/html/api/cut.html
-          jq -e '[.versions[.current_version].needs[] | select(.type == "testfile")] | length == 5 and (map(.cases) | add) == 13 and all(.[]; .passed == .cases and .failed == 0 and .errors == 0 and .skipped == 0)' _build/html/needs.json
+          jq -e '[.versions[.current_version].needs[] | select(.type == "testfile")] | length == 2 and (map(.cases) | add) == 13 and all(.[]; .passed == .cases and .failed == 0 and .errors == 0 and .skipped == 0)' _build/html/needs.json
+          jq -e '
+            [.versions[.current_version].needs[] | select(.type == "testcase")] as $cases |
+            ($cases | length) == 13 and
+            all($cases[]; (.scenario_id | startswith("CASE_")) and
+              (.backend == "stub" or .backend == "native") and
+              ([.links[] | select(startswith("SPEC_"))] | length) == 1 and
+              .result == "passed") and
+            ([$cases[] | select(.links | index("SPEC_BOX"))] | length) == 8 and
+            ([$cases[] | select(.links | index("SPEC_CYLINDER"))] | length) == 1 and
+            ([$cases[] | select(.links | index("SPEC_CUT"))] | length) == 4 and
+            ([$cases[] | select(.backend == "native" and (.links | index("SPEC_CYLINDER")))] | length) == 0
+          ' _build/html/needs.json
+          for operation in box cylinder cut; do
+            grep -Fq 'CASE_' "_build/html/api/$operation.html"
+          done
       - name: Challenge documentation with failed and missing test evidence
         shell: bash
         run: |
-          report="$EVIDENCE_DIR/box-stub.xml"
+          report="$EVIDENCE_DIR/stub.xml"
           feature=_bdd/features/solidcraft_commands.feature
-          cp "$report" "$RUNNER_TEMP/box-stub.xml"
+          cp "$report" "$RUNNER_TEMP/stub.xml"
           cp "$feature" "$RUNNER_TEMP/solidcraft_commands.feature"
-          trap 'cp "$RUNNER_TEMP/box-stub.xml" "$report"; cp "$RUNNER_TEMP/solidcraft_commands.feature" "$feature"' EXIT
+          trap 'cp "$RUNNER_TEMP/stub.xml" "$report"; cp "$RUNNER_TEMP/solidcraft_commands.feature" "$feature"' EXIT
           sed -i '0,/Then CBPF generates solid.box(10, 10, 10)/s//Then CBPF generates solid.box(99, 10, 10)/' "$feature"
           status=0
           (cd _bdd && python -m pytest tests/test_features.py -m stub -k 'test_create_a_box and not different' --junitxml="$report" -q) > "$RUNNER_TEMP/failed-test.log" 2>&1 || status=$?
@@ -83,14 +93,14 @@ jobs:
           grep -F 'solid.box.length: expected 99, got 10.0' "$RUNNER_TEMP/failed-test.log"
           cp "$RUNNER_TEMP/solidcraft_commands.feature" "$feature"
           python -m sphinx -E -W --keep-going -b html docs "$RUNNER_TEMP/failed-docs"
-          jq -e '.versions[.current_version].needs.TF_BOX_STUB | .cases == 1 and .passed == 0 and .failed == 1' "$RUNNER_TEMP/failed-docs/needs.json"
+          jq -e '.versions[.current_version].needs.TF_STUB | .cases == 1 and .passed == 0 and .failed == 1' "$RUNNER_TEMP/failed-docs/needs.json"
           cp "$report" "$RUNNER_TEMP/intentional-failure.xml"
           rm "$report"
           status=0
           python -m sphinx -E -W --keep-going -b html docs "$RUNNER_TEMP/missing-docs" > "$RUNNER_TEMP/missing-evidence.log" 2>&1 || status=$?
           cat "$RUNNER_TEMP/missing-evidence.log"
           test "$status" -ne 0
-          grep -F 'box-stub.xml' "$RUNNER_TEMP/missing-evidence.log"
+          grep -F 'stub.xml' "$RUNNER_TEMP/missing-evidence.log"
           grep -E 'WARNING|ERROR' "$RUNNER_TEMP/missing-evidence.log"
       - uses: actions/upload-artifact@v4
         if: always()

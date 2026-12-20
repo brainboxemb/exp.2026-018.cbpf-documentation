@@ -10,7 +10,9 @@ See [research](docs/research.md) for the comparison with BOSL2, OpenSCAD DocsGen
 
 ## Build
 
-The initial candidate is Sphinx with MyST, autodoc and Sphinx-Test-Reports. A single CI workflow obtains the pinned BDD sources, runs the actual tests, captures representative outputs and builds the documentation. It uploads the site and raw evidence for review. A successful MAIN run also deploys the verified HTML to [GitHub Pages](https://brainboxemb.github.io/exp.2026-018.cbpf-documentation/) using the official Pages actions. Pull requests build and verify without deploying.
+The initial candidate is Sphinx with MyST, autodoc and Sphinx-Test-Reports. A single CI workflow obtains the pinned BDD sources, runs the two actual integration suites, captures tagged representative outputs and builds the documentation. It uploads the site and raw evidence for review. A successful MAIN run also deploys the verified HTML to [GitHub Pages](https://brainboxemb.github.io/exp.2026-018.cbpf-documentation/) using the official Pages actions. Pull requests build and verify without deploying.
+
+Stable Gherkin specification/case tags link the JUnit results to API pages via Sphinx-Test-Reports. Tests are not selected per operation or by display name in the normal build.
 
 See [experiment results](docs/results.md) for observed runs and remaining checks.
 

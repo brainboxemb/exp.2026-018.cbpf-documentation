@@ -5,24 +5,23 @@ import os
 from dataclasses import asdict
 from pathlib import Path
 
-EXAMPLES = {
-    "Create a box": "box",
-    "Create a cylinder": "cylinder",
-    "Create a plate with a hole": "cut",
-}
-
-
 def write_json(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
 
 
 def pytest_bdd_after_scenario(request, feature, scenario):
-    name = EXAMPLES.get(scenario.name)
-    if name is None:
+    if not request.node.get_closest_marker("example"):
         return
+    specs = list(request.node.iter_markers("verifies"))
+    assert len(specs) == 1, "An example must have one owning specification"
+    name = specs[0].args[0].removeprefix("SPEC_").lower()
+    kind = "native" if "native" in feature.tags else "stub"
     output = Path(os.environ["EVIDENCE_DIR"])
     output.mkdir(parents=True, exist_ok=True)
-    if "native" not in feature.tags:
+    assert not (output / f"{name}-{kind}.json").exists(), (
+        f"Duplicate representative {kind} example for {name}"
+    )
+    if kind == "stub":
         check = request.getfixturevalue("command_check")
         write_json(output / f"{name}-stub.json", check.commands)
         return

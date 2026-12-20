@@ -16,8 +16,8 @@ Create a cylindrical solid with the specified diameter, height and placement.
 
 ```{literalinclude} ../../_bdd/features/solidcraft_commands.feature
 :language: gherkin
-:start-at: Scenario: Create a cylinder
-:end-before: Scenario: Create a plate with a hole
+:start-after: @CASE_CYLINDER_STUB_CREATE
+:end-before: @SPEC_
 :dedent: 2
 ```
 
@@ -33,12 +33,10 @@ Native command: `solid.cylinder`. The output below was captured at the native ho
 (cylinder-tests)=
 ## Verification
 
-```{test-file} Cylinder — stubbed integration
-:id: TF_CYLINDER_STUB
-:file: _generated/cylinder-stub.xml
-:links: SPEC_CYLINDER
-:auto_suites:
-:auto_cases:
+```{needtable}
+:filter: type == "testcase" and "SPEC_CYLINDER" in links and backend == "stub"
+:columns: id, scenario_id, case_name, result
+:sort: scenario_id
 ```
 
 ### Native SolidCraft

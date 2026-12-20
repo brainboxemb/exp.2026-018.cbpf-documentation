@@ -19,8 +19,8 @@ Remove the tool's intersecting volume from the receiver while preserving the int
 
 ```{literalinclude} ../../_bdd/features/solidcraft_geometry.feature
 :language: gherkin
-:start-at: Scenario: Create a plate with a hole
-:end-before: Scenario: Create a plate with an offset hole
+:start-after: @CASE_CUT_NATIVE_CENTER
+:end-before: @SPEC_
 :dedent: 2
 ```
 
@@ -47,32 +47,35 @@ For this direct primitive cut, the observed native sequence creates the receiver
 
 ```{literalinclude} ../../_bdd/features/solidcraft_commands.feature
 :language: gherkin
-:start-at: Scenario: Create a plate with a hole
-:end-before: Scenario: Verify centered box placement and defaults
+:start-after: @CASE_CUT_STUB_CENTER
+:end-before: @SPEC_
 :dedent: 2
 ```
 
-```{test-file} Cut — stubbed integration
-:id: TF_CUT_STUB
-:file: _generated/cut-stub.xml
-:links: SPEC_CUT
-:auto_suites:
-:auto_cases:
+```{literalinclude} ../../_bdd/features/solidcraft_commands.feature
+:language: gherkin
+:start-after: @CASE_CUT_STUB_OFFSET
+:end-before: @SPEC_
+:dedent: 2
+```
+
+```{needtable}
+:filter: type == "testcase" and "SPEC_CUT" in links and backend == "stub"
+:columns: id, scenario_id, case_name, result
+:sort: scenario_id
 ```
 
 ### Native SolidCraft
 
 ```{literalinclude} ../../_bdd/features/solidcraft_geometry.feature
 :language: gherkin
-:start-at: Scenario: Create a plate with an offset hole
-:end-before: Scenario: Verify centered placement
+:start-after: @CASE_CUT_NATIVE_OFFSET
+:end-before: @SPEC_
 :dedent: 2
 ```
 
-```{test-file} Cut — native integration
-:id: TF_CUT_NATIVE
-:file: _generated/cut-native.xml
-:links: SPEC_CUT
-:auto_suites:
-:auto_cases:
+```{needtable}
+:filter: type == "testcase" and "SPEC_CUT" in links and backend == "native"
+:columns: id, scenario_id, case_name, result
+:sort: scenario_id
 ```

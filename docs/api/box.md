@@ -18,8 +18,8 @@ The following example is the actual executable native scenario, included directl
 
 ```{literalinclude} ../../_bdd/features/solidcraft_geometry.feature
 :language: gherkin
-:start-at: Scenario: Create a box
-:end-before: Scenario: Create a plate with a hole
+:start-after: @CASE_BOX_NATIVE_CREATE
+:end-before: @SPEC_
 :dedent: 2
 ```
 
@@ -46,27 +46,23 @@ Native command: `solid.box`. See [SolidCraft command catalog](https://docs.solid
 
 ```{literalinclude} ../../_bdd/features/solidcraft_commands.feature
 :language: gherkin
-:start-at: Scenario: Create a box
-:end-before: Scenario: Create a cylinder
+:start-after: @CASE_BOX_STUB_CREATE
+:end-before: @SPEC_
 :dedent: 2
 ```
 
-Additional cases verify placement, dimensions and invalid input. [Complete stubbed source](https://github.com/brainboxemb/exp.2026-017.cbpf-bdd/blob/08b3ba6290418220457928d33a39ac76d9d2cdfb/features/solidcraft_commands.feature).
+Additional cases verify placement, dimensions and invalid input. The table below is populated from the executed cases, not a maintained list.
 
-```{test-file} Box — stubbed integration
-:id: TF_BOX_STUB
-:file: _generated/box-stub.xml
-:links: SPEC_BOX
-:auto_suites:
-:auto_cases:
+```{needtable}
+:filter: type == "testcase" and "SPEC_BOX" in links and backend == "stub"
+:columns: id, scenario_id, case_name, result
+:sort: scenario_id
 ```
 
 ### Native SolidCraft
 
-```{test-file} Box — native integration
-:id: TF_BOX_NATIVE
-:file: _generated/box-native.xml
-:links: SPEC_BOX
-:auto_suites:
-:auto_cases:
+```{needtable}
+:filter: type == "testcase" and "SPEC_BOX" in links and backend == "native"
+:columns: id, scenario_id, case_name, result
+:sort: scenario_id
 ```
