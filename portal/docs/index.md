@@ -8,7 +8,7 @@ This view evaluates MkDocs Material as a reader-facing reference for CBPF. It us
 - [Cylinder](api/cylinder.md)
 - [Boolean Cut](api/cut.md)
 
-Explore the [SolidCraft output index](backend.md) or [verification evidence](verification.md).
+Read the [product architecture and IR](design/ir.md), including actual compiled intent and command plans. Explore the [SolidCraft output index](backend.md) or [verification evidence](verification.md).
 
 The [Traceability Workspace](workspace.md) reuses the three-pane comparison interface from the Event Timing project. Select a CBPF specification, SolidCraft command or executed test and compare connected objects. See the [object index](objects/index.md) and [workspace provenance](evidence/workspace-provenance.json).
 

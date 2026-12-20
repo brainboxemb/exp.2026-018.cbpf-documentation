@@ -34,6 +34,10 @@ The next revision builds Sphinx and MkDocs Material separately from the same evi
 
 The Event Timing workspace presentation is reused from commit 0e53a7155a2e2e3b9dcac4822abf070daf72748e. The CBPF adapter uses the same Needs export and captures, and introduces two explicit native command objects. The normal Sphinx site remains independent of the Material workspace. [CI run 50664440192](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50664440192) passed all integration and documentation checks and the public deployment smoke test. The delivered site contains 22 objects and 47 directed links; the browser assets exactly match the upstream pinned revision. The downloaded artifact was also inspected independently. Local Chrome could start, but the environment blocked localhost navigation. [CI run 50664792731](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50664792731) passed the Playwright browser checks and public deployment. The verified interactions include deep links, comparison, swapping panes, filtering the object tree, selecting another API, comparing a real test case and opening its object details. The screenshot was retained as the workspace-browser-review artifact and inspected. The workspace now displays executed Gherkin source excerpts and captured command JSON directly in the panes. A subsequent small correction removes an extra slash from the GitHub scenario-source URL and adds a URL-path assertion.
 
+## Product architecture and IR reference
+
+The new design section separates the library architecture from documentation infrastructure. It describes the pinned implementation, adds navigable architecture and IR objects with links from the public API, renders a selected class relationship diagram and generates actual ModelIR.to_dict() and pure command plan examples from the already-tested model sources. Both sites consume the same architecture source and generated evidence. No CBPF implementation change or future IR design decision is made. The first architecture build is pending.
+
 ## Next experiments
 
 - Perform a browser-based visual review of the generated site.

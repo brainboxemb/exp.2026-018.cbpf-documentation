@@ -12,6 +12,7 @@ Start with an operation under **API reference**. Each operation explains the Pyt
 api/index
 backend
 verification
+design/ir
 architecture
 research
 results

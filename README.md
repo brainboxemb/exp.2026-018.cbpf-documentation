@@ -14,6 +14,6 @@ Two presentation candidates are built side by side: standard Sphinx/MyST with au
 
 Stable Gherkin specification/case tags link the JUnit results to API pages via Sphinx-Test-Reports. Tests are not selected per operation or by display name in the normal build.
 
-The Material workspace reuses the existing Event Timing portal UI at a pinned revision, with the verified Needs graph as its only relationship source. See [experiment results](docs/results.md) for observed runs and remaining checks.
+The Material workspace reuses the existing Event Timing portal UI at a pinned revision, with the verified Needs graph as its only relationship source. Product architecture starts with [the pinned IR reference](docs/design/ir.md), including actual compiled examples and class relationships. It is an as-built description, not a decision for a successor. See [experiment results](docs/results.md) for observed runs and remaining checks.
 
 Status: initial experiment, not a production tooling selection.

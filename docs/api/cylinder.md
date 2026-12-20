@@ -8,7 +8,7 @@
 
 ```{spec} Cylindrical solid
 :id: SPEC_CYLINDER
-:links: CMD_SOLID_CYLINDER
+:links: CMD_SOLID_CYLINDER, IR_CYLINDER, IR_SHAPE
 
 Create a cylindrical solid with the specified diameter, height and placement.
 ```

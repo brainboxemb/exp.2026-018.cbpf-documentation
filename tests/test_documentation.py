@@ -100,3 +100,38 @@ def test_native_requests_preserve_reads_in_cbpf_phase():
     assert [call["command"] for call in native_requests(requests)] == [
         "solid.box", "model.faces", "solid.chamfer"
     ]
+
+
+def test_compiled_ir_and_unbound_plan():
+    def read(name):
+        return json.loads((EVIDENCE / name).read_text())
+
+    box = read("box-ir.json")
+    assert box["type"] == "model" and len(box["objects"]) == 1
+    shape = box["objects"][0]
+    assert shape["position"] == [0, 0, 0]
+    assert shape["geometry"] == {"type": "box", "length": 10, "width": 10, "height": 10}
+    cylinder = read("cylinder-ir.json")["objects"][0]["geometry"]
+    assert cylinder["type"] == "cylinder"
+    assert (cylinder["diameter"], cylinder["height"]) == (8, 20)
+    cut = read("cut-ir.json")
+    assert len(cut["objects"]) == 1
+    boolean = cut["objects"][0]["geometry"]
+    assert boolean["type"] == "boolean" and boolean["operation"] == "cut"
+    assert boolean["left"]["geometry"]["type"] == "box"
+    assert boolean["left"]["geometry"]["length"] == 60
+    assert boolean["right"]["geometry"]["type"] == "cylinder"
+    assert boolean["right"]["geometry"]["diameter"] == 8
+
+    box_plan = read("box-plan.json")
+    assert len(box_plan) == 1 and box_plan[0]["command_type"] == "BoxCommand"
+    assert box_plan[0]["command_fields"]["corner"] == [-5, -5, -5]
+    assert box_plan[0]["target_result_index"] is None
+    cut_plan = read("cut-plan.json")
+    assert [step["command_type"] for step in cut_plan] == ["BoxCommand", "CylinderCommand"]
+    assert cut_plan[1]["target_result_index"] == 0
+    assert cut_plan[1]["tool_result_index"] is None
+    assert cut_plan[1]["command_fields"]["operation"] == "cut"
+    actual = read("cut-native.json")
+    assert actual[1]["params"]["targets"] == [actual[0]["params"]["body_name"]]
+    assert (EVIDENCE / "ir-classes.svg").read_text().find("ModelIR") >= 0

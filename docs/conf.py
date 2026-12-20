@@ -27,6 +27,8 @@ tr_suite_id_length = 10
 
 # Modeling contracts and native commands are separate navigable objects.
 needs_types = [
+    {"directive": "arch", "title": "Architecture element", "prefix": "ARCH_", "color": "#D9EAF7", "style": "node"},
+    {"directive": "irtype", "title": "IR type", "prefix": "IR_", "color": "#E7DCF4", "style": "node"},
     {"directive": "spec", "title": "Specification", "prefix": "SPEC_", "color": "#BFD8D2", "style": "node"},
     {"directive": "command", "title": "SolidCraft command", "prefix": "CMD_", "color": "#D8E4FA", "style": "node"},
 ]

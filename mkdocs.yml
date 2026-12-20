@@ -58,6 +58,8 @@ nav:
           - Cylinder: api/cylinder.md
       - Boolean operations:
           - Cut: api/cut.md
+  - Product architecture:
+      - Intermediate Representation: design/ir.md
   - SolidCraft output: backend.md
   - Verification: verification.md
   - Traceability workspace: workspace.md

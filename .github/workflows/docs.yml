@@ -68,6 +68,14 @@ jobs:
       - name: Real SolidCraft integration
         working-directory: _bdd
         run: python -m pytest -p capture_evidence tests/test_features.py -m native --junitxml="$EVIDENCE_DIR/native.xml"
+      - name: Compile architecture examples and render class relationships
+        run: |
+          python capture_ir.py
+          if ! command -v dot >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y graphviz
+          fi
+          dot -Tsvg design/ir-classes.dot -o docs/_generated/ir-classes.svg
       - name: Build strict documentation
         run: python -m sphinx -W --keep-going -d _build/doctrees -b html docs _build/html
       - name: Verify generated API anchors and report coverage

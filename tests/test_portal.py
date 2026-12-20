@@ -126,3 +126,28 @@ def test_native_command_relations_match_captured_examples():
                     if call.get("command", "").startswith("solid.")}
         linked = {commands[target] for target in need["links"] if target in commands}
         assert linked == observed, key
+
+
+def test_architecture_reference_is_shared_and_traceable():
+    graph = json.loads((PAGES / "sphinx/needs.json").read_text())
+    needs = graph["versions"][graph["current_version"]]["needs"]
+    assert "IR_BOOLEAN" in needs["SPEC_CUT"]["links"]
+    assert "IR_MODEL" in needs["ARCH_COMPILER"]["links"]
+    assert "IR_SHAPE" in needs["IR_BOOLEAN"]["links"]
+    assert "IR_EXTRUDE" in needs["IR_SKETCH"]["links_back"]
+    sphinx = (PAGES / "sphinx/design/ir.html").read_text()
+    material = (PAGES / "mkdocs/design/ir/index.html").read_text()
+    for symbol in ("cbpf.ir.model.ModelIR", "cbpf.ir.shape.ShapeIR",
+                   "cbpf.ir.shape.BooleanIR", "cbpf.ir.sketch.SketchIR",
+                   "cbpf.ir.component.ComponentIR"):
+        assert f'id="{symbol}"' in sphinx
+        assert f'id="{symbol}"' in material
+    for page in (sphinx, material):
+        assert "ir-classes.svg" in page
+        assert "target_result_index" in page
+        assert "as-built reference" in page
+    assert (PAGES / "mkdocs/evidence/ir-classes.svg").read_bytes() == (
+        EVIDENCE / "ir-classes.svg"
+    ).read_bytes()
+    for object_id in ("IR_MODEL", "IR_BOOLEAN", "ARCH_PLAN"):
+        assert (PAGES / f"mkdocs/objects/{object_id}/index.html").is_file()

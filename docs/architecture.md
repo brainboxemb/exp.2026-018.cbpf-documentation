@@ -1,5 +1,7 @@
 # Documentation architecture
 
+This page describes the documentation build. For the CAD library itself, see {doc}`design/ir`.
+
 ## Objective
 
 A reader starts at a public API operation and can navigate directly to its SolidCraft mapping, executable requirements, generated CAD output and actual test results. The same content is discoverable by command or verification status.

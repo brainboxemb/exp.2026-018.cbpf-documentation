@@ -1,0 +1,29 @@
+digraph IR {
+  graph [rankdir=TB, bgcolor="transparent", pad=0.25, nodesep=0.35, ranksep=0.65, fontname="DejaVu Sans", fontsize=12, labelloc=t, label="Selected types in the pinned CBPF implementation"];
+  node [shape=box, style="rounded,filled", fillcolor="#f4f7fc", color="#50709e", fontname="DejaVu Sans", fontsize=11, margin="0.14,0.10"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#526175", arrowsize=0.7];
+  ModelIR [label="ModelIR\nobjects: ordered tuple"];
+  ShapeIR [label="ShapeIR\ngeometry, placement, metadata"];
+  SketchIR [label="SketchIR\nplane, entities, patterns"];
+  ComponentIR [label="ComponentIR\nlocal objects and identity"];
+  Primitive [label="PrimitiveGeometryIR\nabstract geometry contract", fillcolor="#edf6ee"];
+  BoxIR [label="BoxIR\nlength, width, height"];
+  CylinderIR [label="CylinderIR\ndiameter, height, axis"];
+  BooleanIR [label="BooleanIR\nleft, right, operation"];
+  ExtrudeIR [label="ExtrudeIR\nsource, distance, direction"];
+  ProfileIR [label="ProfileIR\nabstract planar expression", fillcolor="#edf6ee"];
+  ModelIR -> ShapeIR [label="objects"];
+  ModelIR -> SketchIR [label="objects"];
+  ModelIR -> ComponentIR [label="objects"];
+  ShapeIR -> Primitive [label="geometry (one option)"];
+  ShapeIR -> BooleanIR [label="geometry (one option)"];
+  ShapeIR -> ExtrudeIR [label="geometry (one option)"];
+  BoxIR -> Primitive [arrowhead=empty, label="inherits"];
+  CylinderIR -> Primitive [arrowhead=empty, label="inherits"];
+  BooleanIR -> ShapeIR [label="left / right", constraint=false, color="#825e9b"];
+  ExtrudeIR -> SketchIR [label="source (one option)", constraint=false];
+  ExtrudeIR -> ProfileIR [label="source (one option)"];
+  ComponentIR -> ShapeIR [label="local objects", constraint=false];
+  {rank=same; ShapeIR; SketchIR; ComponentIR}
+  {rank=same; BoxIR; CylinderIR; BooleanIR; ExtrudeIR; ProfileIR}
+}

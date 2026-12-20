@@ -94,6 +94,8 @@ def definition(need, needs, doc_revision, bdd_revision):
         content += f"\n\n**Observed CBPF requests ({kind_of_example})**\n\n"
         content += f"```json\n{captured.read_text().strip()}\n```\n\n"
         content += f"[Download requests]({SITE}evidence/{captured.name})"
+    elif kind in ("irtype", "arch"):
+        content += f"\n\n[Product architecture and compiled examples]({SITE}design/ir/)"
     elif kind == "command":
         content += f"\n\n[Observed mapping index]({SITE}backend/)"
         for target in need["links_back"]:
@@ -115,6 +117,8 @@ def relation_groups(need, needs):
     groups = []
     labels = {
         "spec": "API specifications",
+        "irtype": "IR types",
+        "arch": "Architecture elements",
         "command": "SolidCraft commands",
         "testcase": "Executed test cases",
         "testfile": "Test reports",
@@ -122,6 +126,9 @@ def relation_groups(need, needs):
     }
     role_labels = {
         ("spec", "outgoing", "command"): "SolidCraft commands",
+        ("spec", "outgoing", "irtype"): "IR types used",
+        ("irtype", "incoming", "spec"): "Used by API specifications",
+        ("irtype", "outgoing", "irtype"): "Related IR types",
         ("command", "incoming", "spec"): "Used by CBPF operations",
         ("spec", "incoming", "testcase"): "Verification cases",
         ("testcase", "outgoing", "spec"): "Verifies specifications",
