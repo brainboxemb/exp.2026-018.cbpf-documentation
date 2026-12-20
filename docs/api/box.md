@@ -8,6 +8,7 @@
 
 ```{spec} Rectangular solid
 :id: SPEC_BOX
+:links: CMD_SOLID_BOX
 
 Create a rectangular solid with the specified positive dimensions and placement.
 ```

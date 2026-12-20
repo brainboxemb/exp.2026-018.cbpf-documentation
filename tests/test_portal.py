@@ -53,3 +53,69 @@ def test_material_api_and_shared_results():
     for case in needs.values():
         if case["type"] == "testcase":
             assert case["scenario_id"] in verification
+
+
+def test_workspace_is_the_same_graph_and_upstream_ui():
+    import re
+    from html.parser import HTMLParser
+
+    graph = json.loads((PAGES / "sphinx/needs.json").read_text())
+    needs = graph["versions"][graph["current_version"]]["needs"]
+    workspace = (PAGES / "mkdocs/workspace/index.html").read_text()
+    data = json.loads(re.search(
+        r'<script id="eng-graph-data" type="application/json">(.*?)</script>',
+        workspace, re.S,
+    ).group(1))
+    assert set(data["objects"]) == set(needs)
+    assert data["object_count"] == len(needs)
+    assert data["relation_count"] == sum(len(n["links"]) for n in needs.values())
+
+    class Tree(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.ids = []
+
+        def handle_starttag(self, tag, attrs):
+            values = dict(attrs)
+            if "data-workspace-root-id" in values:
+                self.ids.append(values["data-workspace-root-id"])
+
+    tree = Tree()
+    tree.feed(workspace)
+    assert sorted(tree.ids) == sorted(needs)
+    assert workspace.count('data-eng-resizer=') == 2
+    for object_id, need in needs.items():
+        item = data["objects"][object_id]
+        for direction, field in (("incoming", "links_back"), ("outgoing", "links")):
+            observed = sorted(target for group in item["relation_groups"]
+                              if group["direction"] == direction
+                              for target in group["related_ids"])
+            assert observed == sorted(need[field])
+        assert (PAGES / f"mkdocs/objects/{object_id}/index.html").is_file()
+        if need["type"] == "testcase":
+            assert need["result"] in item["content"]
+            assert need["scenario_id"] in item["content"]
+
+    for asset in ("javascripts/explorer.js", "stylesheets/explorer.css"):
+        assert (PAGES / "mkdocs/assets" / asset).read_bytes() == (
+            ROOT / "_event_timing/docs/_portal/assets" / asset
+        ).read_bytes()
+
+
+def test_native_command_relations_match_captured_examples():
+    graph = json.loads((PAGES / "sphinx/needs.json").read_text())
+    needs = graph["versions"][graph["current_version"]]["needs"]
+    commands = {key: need["title"] for key, need in needs.items()
+                if need["type"] == "command"}
+    assert commands
+    for key, need in needs.items():
+        if need["type"] != "spec":
+            continue
+        slug = key.removeprefix("SPEC_").lower()
+        actual = EVIDENCE / f"{slug}-native.json"
+        if not actual.exists():
+            actual = EVIDENCE / f"{slug}-stub.json"
+        observed = {call["command"] for call in json.loads(actual.read_text())
+                    if call.get("command", "").startswith("solid.")}
+        linked = {commands[target] for target in need["links"] if target in commands}
+        assert linked == observed, key

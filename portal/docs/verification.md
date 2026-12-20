@@ -14,7 +14,7 @@
 | Scenario ID | Case | Backend | Specification | Result |
 | --- | --- | --- | --- | --- |
 {% for case in cases | sort(attribute="scenario_id") -%}
-| `{{ case.scenario_id }}` | `{{ case.case }}` | {{ case.backend }} | {% for id in case.links if id.startswith("SPEC_") %}[{{ id }}](api/{{ id[5:] | lower }}.md) {% endfor %}| **{{ case.result }}** |
+| `{{ case.scenario_id }}` | [`{{ case.case }}`](workspace.md?object={{ case.id }}) | {{ case.backend }} | {% for id in case.links if id.startswith("SPEC_") %}[{{ id }}](api/{{ id[5:] | lower }}.md) {% endfor %}| **{{ case.result }}** |
 {% endfor %}
 
 ## Executable specifications

@@ -10,7 +10,7 @@ The subtraction operator removes material from the left-hand solid using the rig
 
 ```{spec} Boolean subtraction
 :id: SPEC_CUT
-:links: SPEC_BOX, SPEC_CYLINDER
+:links: SPEC_BOX, SPEC_CYLINDER, CMD_SOLID_BOX, CMD_SOLID_CYLINDER
 
 Remove the tool's intersecting volume from the receiver while preserving the intended placement.
 ```

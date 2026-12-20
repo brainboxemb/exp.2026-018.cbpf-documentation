@@ -28,11 +28,15 @@ The previous native output contained both CBPF modeling requests and test inspec
 
 ## Side-by-side documentation experiment
 
-The next revision builds Sphinx and MkDocs Material separately from the same evidence and publishes a static landing page. MkDocs uses mkdocstrings for API signatures and standard macros/snippets for the shared graph and evidence. The first Material build and publication are pending. The interactive comparison workspace is not yet part of this revision.
+The next revision builds Sphinx and MkDocs Material separately from the same evidence and publishes a static landing page. MkDocs uses mkdocstrings for API signatures and standard macros/snippets for the shared graph and evidence. [Run 50663384804](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50663384804) built both sites and passed both portal checks. Its deployment was green, but review of the workflow found the Pages upload still targeted the Sphinx-only build directory; the combined artifact was only uploaded for download. The next revision corrects the actual Pages artifact path and adds a deployment smoke check.
+
+## Traceability workspace reuse
+
+The Event Timing workspace presentation is reused from commit 0e53a7155a2e2e3b9dcac4822abf070daf72748e. The CBPF adapter uses the same Needs export and captures, and introduces two explicit native command objects. The normal Sphinx site remains independent of the Material workspace. The next build must verify generated object/edge coverage, original assets and the deployment root.
 
 ## Next experiments
 
 - Perform a browser-based visual review of the generated site.
 - [CI run 50659974102](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50659974102) passed the deliberate failure and missing-report challenges. The successful site and original reports were preserved.
 - Stable Gherkin identities are implemented in Experiment 017 and passed its [CI run 50660596225](https://github.com/brainboxemb/exp.2026-017.cbpf-bdd/actions/runs/50660596225). Experiment 018 now imports two JUnit reports instead of five, maps properties through native Sphinx-Test-Reports configuration and uses filtered operation tables. The first tagged build ([run 50661202627](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50661202627)) passed all 13 scenarios but stopped on the deprecated Sphinx-Needs configuration option. The following revision uses typed needs_fields and checks the imported cases and reverse links against actual JUnit testcase metadata, instead of hardcoded scenario counts. [CI run 50661424400](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50661424400) passed the strict build and evidence checks.
-- Review both views and compare authoring effort. Evaluate reuse of the Event Timing workspace without introducing a second graph model.
+- Review both views and compare authoring effort. Exercise workspace navigation, selection and comparison in a real browser. Native command contract extraction from the pinned runtime remains separate.

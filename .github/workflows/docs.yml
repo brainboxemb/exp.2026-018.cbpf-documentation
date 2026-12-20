@@ -21,6 +21,19 @@ jobs:
           ref: 751dbae79da5a268f416e7077d015ff5810b83df
           path: _bdd
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: brainboxemb/2026-010-01.meta.event-timing-software
+          ref: 0e53a7155a2e2e3b9dcac4822abf070daf72748e
+          path: _event_timing
+          persist-credentials: false
+          sparse-checkout: |
+            tools/generate_engineering_portal.py
+            docs/_sphinx-needs/conf.py
+            docs/_portal/hooks/engineering_workspace.py
+            docs/_portal/assets/javascripts/explorer.js
+            docs/_portal/assets/stylesheets/explorer.css
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -93,6 +106,7 @@ jobs:
           mkdir -p portal/docs/evidence
           cp docs/_generated/* portal/docs/evidence/
           cp _build/html/needs.json portal/docs/evidence/
+          python portal/build_workspace.py
           python -m mkdocs build --strict
       - name: Assemble and verify both Pages views
         run: |
@@ -124,7 +138,7 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _build/html/
+          path: _build/pages/
 
   deploy:
     needs: documentation
@@ -143,3 +157,13 @@ jobs:
       - name: Deploy verified documentation
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published comparison views
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          curl -fsSL --retry 4 --retry-all-errors --retry-delay 3 "${SITE%/}/?rev=$GITHUB_SHA" -o landing.html
+          grep -F 'href="./sphinx/"' landing.html
+          grep -F 'href="./mkdocs/"' landing.html
+          curl -fsSL --retry 4 --retry-all-errors "${SITE%/}/sphinx/" -o sphinx.html
+          curl -fsSL --retry 4 --retry-all-errors "${SITE%/}/mkdocs/workspace/?rev=$GITHUB_SHA" -o workspace.html
+          grep -F 'data-eng-workspace' workspace.html

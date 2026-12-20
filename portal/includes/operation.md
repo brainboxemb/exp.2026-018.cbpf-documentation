@@ -44,7 +44,7 @@ Actual requests captured at the stubbed host boundary; no CAD engine was started
 
 ## Verification
 
-Specification: `{{ spec }}`. [Executable specifications and all results](../verification.md).
+Specification: `{{ spec }}`. [Compare related objects](../workspace.md?object={{ spec }}) · [Executable specifications and all results](../verification.md).
 
 {% if native.present %}
 ### Verification commands

@@ -24,3 +24,9 @@ needs_fields = {
 }
 tr_case_id_length = 12
 tr_suite_id_length = 10
+
+# Modeling contracts and native commands are separate navigable objects.
+needs_types = [
+    {"directive": "spec", "title": "Specification", "prefix": "SPEC_", "color": "#BFD8D2", "style": "node"},
+    {"directive": "command", "title": "SolidCraft command", "prefix": "CMD_", "color": "#D8E4FA", "style": "node"},
+]

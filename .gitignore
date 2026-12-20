@@ -5,3 +5,7 @@ _build/
 __pycache__/
 .pytest_cache/
 portal/docs/evidence/
+_event_timing/
+portal/docs/workspace.md
+portal/docs/objects/
+portal/docs/assets/

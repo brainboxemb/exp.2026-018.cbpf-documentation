@@ -10,6 +10,6 @@ This view evaluates MkDocs Material as a reader-facing reference for CBPF. It us
 
 Explore the [SolidCraft output index](backend.md) or [verification evidence](verification.md).
 
-The interactive Traceability Workspace from the Event Timing project is a planned follow-up; this initial Material view uses linked test tables.
+The [Traceability Workspace](workspace.md) reuses the three-pane comparison interface from the Event Timing project. Select a CBPF specification, SolidCraft command or executed test and compare connected objects. See the [object index](objects/index.md) and [workspace provenance](evidence/workspace-provenance.json).
 
 [Return to the comparison landing page](https://brainboxemb.github.io/exp.2026-018.cbpf-documentation/) · [Standard Sphinx view](https://brainboxemb.github.io/exp.2026-018.cbpf-documentation/sphinx/)

@@ -44,6 +44,12 @@ markdown_extensions:
   - pymdownx.snippets:
       base_path: ["."]
       check_paths: true
+extra_javascript:
+  - assets/javascripts/explorer.js
+extra_css:
+  - assets/stylesheets/explorer.css
+not_in_nav: |
+  objects/*.md
 nav:
   - Overview: index.md
   - API Reference:
@@ -54,4 +60,6 @@ nav:
           - Cut: api/cut.md
   - SolidCraft output: backend.md
   - Verification: verification.md
+  - Traceability workspace: workspace.md
+  - Objects: objects/index.md
   - Compare views: https://brainboxemb.github.io/exp.2026-018.cbpf-documentation/
