@@ -18,9 +18,13 @@ The next revision corrects the extension name, includes constructor docstrings, 
 
 The downloaded site was inspected: all local file links resolve, the generated PNGs are 800 × 600 pixels, five JUnit reports contain 13/13 passing scenarios, and the exported Needs graph contains 26 objects including all five report-to-spec links. However, the rendered API signatures were printed as raw reStructuredText in the MyST pages rather than registered Python-domain objects. A green documentation build alone did not catch this. Commit c99dcb6 wraps the autodoc directives in standard MyST `eval-rst` blocks and checks for the actual Python-domain anchors and expected report coverage in CI. [CI run 50659769208](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50659769208) passed the strict build and these checks. The downloaded HTML archive was independently inspected: Box and Cylinder have real Python signature and parameter elements; Cut has a real Python method signature; all five report links and all 13 passing cases are present, with no missing local file links. Browser-based visual inspection was blocked by the review environment; HTML structure and generated assets were checked instead.
 
+## Pages publication
+
+The verified HTML is published from MAIN only, after the documentation tests and evidence challenges succeed. The standard GitHub Pages deployment is a separate job; its initial execution is pending.
+
 ## Next experiments
 
 - Perform a browser-based visual review of the generated site.
-- The next workflow revision challenges one intentionally failing stub scenario and one missing JUnit file using isolated documentation builds. The successful site and original reports are preserved; results of the challenge are pending.
+- [CI run 50659974102](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50659974102) passed the deliberate failure and missing-report challenges. The successful site and original reports were preserved.
 - Replace the temporary selection-by-scenario-name convention with stable operation/scenario identities using native Gherkin tags and standard JUnit properties.
 - Compare authoring effort with MkDocs + mkdocstrings before selecting production tooling.

@@ -60,7 +60,7 @@ jobs:
           python -m pytest -p capture_evidence tests/test_features.py -m native -k 'create_a_box or verify_centered_placement' --junitxml="$EVIDENCE_DIR/box-native.xml"
           python -m pytest -p capture_evidence tests/test_features.py -m native -k 'create_a_plate_with' --junitxml="$EVIDENCE_DIR/cut-native.xml"
       - name: Build strict documentation
-        run: python -m sphinx -W --keep-going -b html docs _build/html
+        run: python -m sphinx -W --keep-going -d _build/doctrees -b html docs _build/html
       - name: Verify generated API anchors and report coverage
         run: |
           grep -Fq 'id="cbpf.Box"' _build/html/api/box.html
@@ -111,3 +111,26 @@ jobs:
         with:
           name: documentation-site
           path: _build/html/
+      - name: Upload GitHub Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _build/html/
+
+  deploy:
+    needs: documentation
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy verified documentation
+        id: deployment
+        uses: actions/deploy-pages@v4
