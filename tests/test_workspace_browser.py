@@ -77,6 +77,19 @@ def test_compare_and_navigate_workspace():
                 expect(compared).to_contain_text("passed")
                 compared.locator("a.md-button--primary").click()
                 expect(page.locator("h1")).to_contain_text("test_create_a_cylinder")
+                # Review the standalone source-owned reference in the actual reader UI.
+                page.goto(base + "/mkdocs/reference/ir/demo/")
+                article = page.locator("article.md-content__inner")
+                expect(article).to_contain_text("Describe a rectangular solid independently of a CAD backend.")
+                expect(article).to_contain_text("Positive dimension along X")
+                expect(article).to_contain_text("Calculate the volume from the authored dimensions.")
+                expect(article).to_contain_text("Return a new box at a relative displacement.")
+                page.screenshot(path=str(ROOT / "_build/demo-reference.png"), full_page=True)
+                source = article.locator("details").filter(has_text="Source code in").first
+                source.locator("summary").click()
+                expect(source).to_have_attribute("open", "")
+                expect(source).to_contain_text("class DemoBoxIR")
+                page.screenshot(path=str(ROOT / "_build/demo-reference-source.png"), full_page=True)
                 assert not errors, errors
             finally:
                 browser.close()

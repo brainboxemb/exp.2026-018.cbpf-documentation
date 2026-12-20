@@ -8,8 +8,7 @@
 ::: demo_ir.DemoBoxIR
     options:
       show_source: true
-      merge_init_into_class: false
-      members: [volume, moved]
+      members: true
 
 ## Example and verification scope
 

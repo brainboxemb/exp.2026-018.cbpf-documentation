@@ -188,10 +188,13 @@ def test_individual_ir_object_reference():
                      PAGES / f"mkdocs/{docname}/index.html"):
             page = path.read_text()
             assert need["title"] in page
+            from html import escape
+            assert escape(docstring.splitlines()[0], quote=False) in page, object_id
             assert "Python declaration and methods" in page
             assert "Example and verification scope" in page
         derived = (PAGES / f"mkdocs/objects/{object_id}/index.html").read_text()
         assert "Complete object reference and source" in derived
+        assert escape(docstring.splitlines()[0], quote=False) in derived, object_id
         material = (PAGES / f"mkdocs/{docname}/index.html").read_text()
         assert "Source code in" in material, object_id
     for slug, symbol in [["model","cbpf.ir.model.ModelIR"],["component","cbpf.ir.component.ComponentIR"],["occurrence","cbpf.ir.component.OccurrenceIR"],["shape","cbpf.ir.shape.ShapeIR"],["box","cbpf.ir.primitives3d.box.BoxIR"],["cylinder","cbpf.ir.primitives3d.cylinder.CylinderIR"],["boolean","cbpf.ir.shape.BooleanIR"],["body-move","cbpf.ir.shape.BodyMoveIR"],["lineage","cbpf.ir.operations.history.Lineage"],["profile-move","cbpf.ir.operations.profile.ProfileMoveIR"],["sketch","cbpf.ir.sketch.SketchIR"],["extrude","cbpf.ir.extrude.ExtrudeIR"]]:

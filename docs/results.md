@@ -54,7 +54,7 @@ This experiment still uses the original pinned CBPF revision. Its docstrings var
 
 ## Standalone documentation demo
 
-DemoBoxIR in demo_ir.py is a deliberately small, backend-free class with typed attributes, invariants, method contracts and executable docstring examples. Both renderers read this source, using their normal autodoc features. The class is listed separately in the object reference and traceability graph. Python doctest executes its example. No CBPF production type or successor design has changed.
+DemoBoxIR in demo_ir.py is a deliberately small, backend-free class with typed attributes, invariants, method contracts and executable docstring examples. Both renderers read this source, using their normal autodoc features. The class is listed separately in the object reference and traceability graph. Python doctest executes its example. No CBPF production type or successor design has changed. [Run 50669213728](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50669213728) passed the dummy doctest and both builds, but failed the existing Lineage source-display check. The mkdocstrings class template shows constructor source instead of class source when merge_init_into_class is enabled; a dataclass without a handwritten constructor can therefore omit the source disclosure. Disable constructor merging, allow standard public-member discovery for the dummy, and exercise the rendered reference and source disclosure in the existing browser test. No test requirement has been removed. The corrected build still needs verification.
 
 ## Next experiments
 

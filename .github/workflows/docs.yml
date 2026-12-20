@@ -150,7 +150,10 @@ jobs:
         if: always()
         with:
           name: workspace-browser-review
-          path: _build/workspace-browser.png
+          path: |
+            _build/workspace-browser.png
+            _build/demo-reference.png
+            _build/demo-reference-source.png
           if-no-files-found: ignore
       - name: Upload GitHub Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

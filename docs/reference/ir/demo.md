@@ -14,7 +14,7 @@ This standalone demonstration is not a CBPF production type.
 
 ```{eval-rst}
 .. autoclass:: demo_ir.DemoBoxIR
-   :members: volume, moved
+   :members:
 ```
 
 ## Example and verification scope
