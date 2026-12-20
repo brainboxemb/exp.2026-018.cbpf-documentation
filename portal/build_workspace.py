@@ -10,6 +10,9 @@ import shutil
 import subprocess
 from collections import defaultdict
 from pathlib import Path
+from textwrap import dedent
+
+from gherkin.parser import Parser
 
 import markdown
 
@@ -28,24 +31,43 @@ def revision(directory):
     ).strip()
 
 
-def definition(need, doc_revision, bdd_revision):
+def scenario_source(feature, scenario_id):
+    """Select the actual source excerpt using the standard Gherkin AST."""
+    text = feature.read_text()
+    scenarios = [child["scenario"] for child in
+                 Parser().parse(text)["feature"]["children"] if "scenario" in child]
+    starts = [min([item["location"]["line"]] +
+                  [tag["location"]["line"] for tag in item["tags"]])
+              for item in scenarios]
+    lines = text.splitlines()
+    matches = [index for index, item in enumerate(scenarios)
+               if any(tag["name"] == "@" + scenario_id for tag in item["tags"])]
+    assert len(matches) == 1, (feature, scenario_id)
+    index = matches[0]
+    start = starts[index]
+    stop = starts[index + 1] if index + 1 < len(starts) else len(lines) + 1
+    return start, dedent("\n".join(lines[start - 1:stop - 1])).strip()
+
+
+def example_file(slug, suffix):
+    native = EVIDENCE / f"{slug}-native.{suffix}"
+    return native if native.exists() else EVIDENCE / f"{slug}-stub.{suffix}"
+
+
+def definition(need, needs, doc_revision, bdd_revision):
     kind = need["type"]
     content = need.get("content") or ""
     if kind == "testcase":
         backend = need["backend"]
         filename = "solidcraft_geometry.feature" if backend == "native" else "solidcraft_commands.feature"
         feature = ROOT / "_bdd/features" / filename
-        tag = "@" + need["scenario_id"]
-        matches = [(index, line) for index, line in enumerate(
-            feature.read_text().splitlines(), 1
-        ) if tag in line.split()]
-        assert len(matches) == 1, (need["id"], tag)
-        line, _ = matches[0]
-        source = f"{BDD_REPO}/blob/{bdd_revision}/features/{filename}#L{line}"
+        line, scenario = scenario_source(feature, need["scenario_id"])
+        source = f"{BDD_REPO}//blob/{bdd_revision}/features/{filename}#L{line}"
         content = (
             f"**Scenario:** `{need['scenario_id']}`\n\n"
             f"**Executed case:** `{need['case']}`\n\n"
             f"**Backend:** {backend}  \n**Result:** **{need['result']}**\n\n"
+            f"```gherkin\n{scenario}\n```\n\n"
             f"[Original JUnit report]({SITE}evidence/{backend}.xml)"
         )
         return source, content
@@ -68,9 +90,23 @@ def definition(need, doc_revision, bdd_revision):
             content += f"\n![Actual SolidCraft output]({SITE}evidence/{slug}.png)\n"
         else:
             content += "\nNo standalone native result is available.\n"
-        content += f"\n[Observed CBPF requests]({SITE}evidence/{slug}-{kind_of_example}.json)"
+        captured = example_file(slug, "json")
+        content += f"\n\n**Observed CBPF requests ({kind_of_example})**\n\n"
+        content += f"```json\n{captured.read_text().strip()}\n```\n\n"
+        content += f"[Download requests]({SITE}evidence/{captured.name})"
     elif kind == "command":
         content += f"\n\n[Observed mapping index]({SITE}backend/)"
+        for target in need["links_back"]:
+            if needs[target]["type"] != "spec":
+                continue
+            slug = target.removeprefix("SPEC_").lower()
+            captured = example_file(slug, "json")
+            kind_of_example = "native" if "-native." in captured.name else "stub"
+            calls = [call for call in json.loads(captured.read_text())
+                     if call.get("command") == need["title"]]
+            assert calls, (target, need["id"])
+            content += f"\n\n**[{target}]({SITE}api/{slug}/) — {kind_of_example} example**\n\n"
+            content += f"```json\n{json.dumps(calls, indent=2)}\n```\n"
     return source, content
 
 
@@ -84,6 +120,14 @@ def relation_groups(need, needs):
         "testfile": "Test reports",
         "testsuite": "Test suites",
     }
+    role_labels = {
+        ("spec", "outgoing", "command"): "SolidCraft commands",
+        ("command", "incoming", "spec"): "Used by CBPF operations",
+        ("spec", "incoming", "testcase"): "Verification cases",
+        ("testcase", "outgoing", "spec"): "Verifies specifications",
+        ("spec", "outgoing", "spec"): "Related API operations",
+        ("spec", "incoming", "spec"): "Used by other API operations",
+    }
     for field, direction in (("links", "outgoing"), ("links_back", "incoming")):
         buckets = defaultdict(list)
         for target in need.get(field, []):
@@ -91,7 +135,7 @@ def relation_groups(need, needs):
         for kind, ids in sorted(buckets.items()):
             groups.append({
                 "type": field, "direction": direction,
-                "title": labels.get(kind, kind) + (" — outgoing" if direction == "outgoing" else " — incoming"),
+                "title": role_labels.get((need["type"], direction, kind), labels.get(kind, kind) + " — " + direction),
                 "description": "",
                 "related_ids": sorted(ids),
                 "document_groups": [],
@@ -106,7 +150,7 @@ def build():
     bdd_revision = revision(ROOT / "_bdd")
     objects = {}
     for object_id, need in needs.items():
-        source, content = definition(need, source_revision, bdd_revision)
+        source, content = definition(need, needs, source_revision, bdd_revision)
         objects[object_id] = {
             "id": object_id,
             "type": need["type"],

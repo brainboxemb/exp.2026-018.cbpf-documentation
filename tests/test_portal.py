@@ -96,6 +96,11 @@ def test_workspace_is_the_same_graph_and_upstream_ui():
             assert need["result"] in item["content"]
             assert need["scenario_id"] in item["content"]
 
+    for command in ("CMD_SOLID_BOX", "CMD_SOLID_CYLINDER"):
+        assert "```json" in data["objects"][command]["content"]
+    for item in data["objects"].values():
+        if item["type"] == "testcase":
+            assert "```gherkin" in item["content"] and "Given " in item["content"]
     for asset in ("javascripts/explorer.js", "stylesheets/explorer.css"):
         assert (PAGES / "mkdocs/assets" / asset).read_bytes() == (
             ROOT / "_event_timing/docs/_portal/assets" / asset

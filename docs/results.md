@@ -32,7 +32,7 @@ The next revision builds Sphinx and MkDocs Material separately from the same evi
 
 ## Traceability workspace reuse
 
-The Event Timing workspace presentation is reused from commit 0e53a7155a2e2e3b9dcac4822abf070daf72748e. The CBPF adapter uses the same Needs export and captures, and introduces two explicit native command objects. The normal Sphinx site remains independent of the Material workspace. The next build must verify generated object/edge coverage, original assets and the deployment root.
+The Event Timing workspace presentation is reused from commit 0e53a7155a2e2e3b9dcac4822abf070daf72748e. The CBPF adapter uses the same Needs export and captures, and introduces two explicit native command objects. The normal Sphinx site remains independent of the Material workspace. [CI run 50664440192](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50664440192) passed all integration and documentation checks and the public deployment smoke test. The delivered site contains 22 objects and 47 directed links; the browser assets exactly match the upstream pinned revision. The downloaded artifact was also inspected independently. Local Chrome could start, but the environment blocked localhost navigation. The following revision uses Playwright in GitHub CI to verify the real rendered interactions and retains its screenshot. The workspace also displays executed Gherkin source excerpts and captured command JSON directly in the panes.
 
 ## Next experiments
 
