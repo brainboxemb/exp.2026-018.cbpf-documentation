@@ -26,12 +26,6 @@
 
 ## History contracts
 
-{% set needs = graph.versions[graph.current_version].needs %}
-{% for id in ["IR_LINEAGE","IR_BODY_MOVE","IR_PROFILE_MOVE"] %}
-### {{ needs[id].title }}
-
-{{ needs[id].content }}
-
-[Compare related objects](../workspace.md?object={{ id }})
-
-{% endfor %}
+- [Lineage](../reference/ir/lineage.md)
+- [BodyMoveIR](../reference/ir/body-move.md)
+- [ProfileMoveIR](../reference/ir/profile-move.md)

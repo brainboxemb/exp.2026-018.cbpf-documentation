@@ -137,11 +137,6 @@ def test_architecture_reference_is_shared_and_traceable():
     assert "IR_EXTRUDE" in needs["IR_SKETCH"]["links_back"]
     sphinx = (PAGES / "sphinx/design/ir.html").read_text()
     material = (PAGES / "mkdocs/design/ir/index.html").read_text()
-    for symbol in ("cbpf.ir.model.ModelIR", "cbpf.ir.shape.ShapeIR",
-                   "cbpf.ir.shape.BooleanIR", "cbpf.ir.sketch.SketchIR",
-                   "cbpf.ir.component.ComponentIR"):
-        assert f'id="{symbol}"' in sphinx
-        assert f'id="{symbol}"' in material
     for page in (sphinx, material):
         assert "ir-classes.svg" in page
         assert "target_result_index" in page
@@ -168,3 +163,29 @@ def test_product_architecture_navigation_and_evidence():
     assert "IR_LINEAGE" in needs["IR_BOOLEAN"]["links"]
     assert "IR_COMPONENT" in needs["IR_OCCURRENCE"]["links"]
     assert "ARCH_PLAN" in needs["ARCH_EXECUTION"]["links"]
+
+
+def test_individual_ir_object_reference():
+    graph = json.loads((PAGES / "sphinx/needs.json").read_text())
+    needs = graph["versions"][graph["current_version"]]["needs"]
+    irtypes = {key: value for key, value in needs.items() if value["type"] == "irtype"}
+    assert irtypes
+    for object_id, need in irtypes.items():
+        docname = need["docname"]
+        assert docname.startswith("reference/ir/"), object_id
+        for path in (PAGES / f"sphinx/{docname}.html",
+                     PAGES / f"mkdocs/{docname}/index.html"):
+            page = path.read_text()
+            assert need["title"] in page
+            assert "Fields and state" in page and "Invariants" in page
+            assert "Ownership and boundary" in page
+            assert "Example and verification scope" in page
+        derived = (PAGES / f"mkdocs/objects/{object_id}/index.html").read_text()
+        assert "Complete object reference" in derived
+    for slug, symbol in [["model","cbpf.ir.model.ModelIR"],["component","cbpf.ir.component.ComponentIR"],["occurrence","cbpf.ir.component.OccurrenceIR"],["shape","cbpf.ir.shape.ShapeIR"],["box","cbpf.ir.primitives3d.box.BoxIR"],["cylinder","cbpf.ir.primitives3d.cylinder.CylinderIR"],["boolean","cbpf.ir.shape.BooleanIR"],["body-move","cbpf.ir.shape.BodyMoveIR"],["lineage","cbpf.ir.operations.history.Lineage"],["profile-move","cbpf.ir.operations.profile.ProfileMoveIR"],["sketch","cbpf.ir.sketch.SketchIR"],["extrude","cbpf.ir.extrude.ExtrudeIR"]]:
+        for path in (PAGES / f"sphinx/reference/ir/{slug}.html",
+                     PAGES / f"mkdocs/reference/ir/{slug}/index.html"):
+            assert f'id="{symbol}"' in path.read_text(), path
+    for slug in ("box", "cylinder", "cut"):
+        page = (PAGES / f"mkdocs/api/{slug}/index.html").read_text()
+        assert "Internal representation" in page and "reference/ir/" in page

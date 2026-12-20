@@ -11,7 +11,7 @@ This diagram shows the selected load and execute paths, not every Python import 
 ## Architecture elements
 
 {% set needs = graph.versions[graph.current_version].needs %}
-{% for id in ["ARCH_FRONTEND","ARCH_EXECUTION","IR_OCCURRENCE"] %}
+{% for id in ["ARCH_FRONTEND","ARCH_EXECUTION"] %}
 ### {{ needs[id].title }}
 
 {{ needs[id].content }}
@@ -19,3 +19,5 @@ This diagram shows the selected load and execute paths, not every Python import 
 [Compare related objects](../workspace.md?object={{ id }})
 
 {% endfor %}
+
+See also [OccurrenceIR](../reference/ir/occurrence.md) and [ComponentIR](../reference/ir/component.md).

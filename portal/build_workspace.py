@@ -94,7 +94,9 @@ def definition(need, needs, doc_revision, bdd_revision):
         content += f"\n\n**Observed CBPF requests ({kind_of_example})**\n\n"
         content += f"```json\n{captured.read_text().strip()}\n```\n\n"
         content += f"[Download requests]({SITE}evidence/{captured.name})"
-    elif kind in ("irtype", "arch"):
+    elif kind == "irtype":
+        content += f"\n\n[Complete object reference]({SITE}{need['docname']}/)"
+    elif kind == "arch":
         content += f"\n\n[Product architecture reference]({SITE}{need['docname']}/)"
     elif kind == "command":
         content += f"\n\n[Observed mapping index]({SITE}backend/)"

@@ -10,6 +10,7 @@ Start with an operation under **API reference**. Each operation explains the Pyt
 :maxdepth: 2
 
 api/index
+reference/index
 backend
 verification
 design/index

@@ -11,7 +11,7 @@ The arrows labelled with field names show references or containment; hollow arro
 ## Design elements
 
 {% set needs = graph.versions[graph.current_version].needs %}
-{% for id in ["ARCH_COMPILER","IR_MODEL","IR_SHAPE","IR_BOX","IR_CYLINDER","IR_BOOLEAN","IR_SKETCH","IR_EXTRUDE","IR_COMPONENT","ARCH_PLAN"] %}
+{% for id in ["ARCH_COMPILER","ARCH_PLAN"] %}
 {% set item = needs[id] %}
 ### {{ item.title }}
 
@@ -23,25 +23,11 @@ The arrows labelled with field names show references or containment; hollow arro
 
 See [Operation history](history.md) and [System and package architecture](system.md).
 
-## Actual Python class declarations
+## Object reference
 
-The signatures below are generated from the installed pinned library, not maintained separately.
+Read the [individual IR object reference pages](../reference/index.md) for type contracts, fields, actual Python declarations, methods and relationships.
 
-::: cbpf.ir.model.ModelIR
-
-::: cbpf.ir.shape.ShapeIR
-
-::: cbpf.ir.primitives3d.box.BoxIR
-
-::: cbpf.ir.primitives3d.cylinder.CylinderIR
-
-::: cbpf.ir.shape.BooleanIR
-
-::: cbpf.ir.sketch.SketchIR
-
-::: cbpf.ir.extrude.ExtrudeIR
-
-::: cbpf.ir.component.ComponentIR
+## Backend planning declaration
 
 ::: cbpf.backend.solidcraft.translators.plan.PlannedCommand
 

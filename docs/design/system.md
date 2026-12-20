@@ -35,14 +35,5 @@ Forge.execute delegates the ModelIR to the configured backend. SolidCraftBackend
 [Implementation source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cbbf48d7cbce87d3c062305ed4a52414604459f1/src/cbpf/backend/solidcraft/backend.py)
 ```
 
-### OccurrenceIR
-
-```{irtype} OccurrenceIR
-:id: IR_OCCURRENCE
-:links: IR_COMPONENT
-
-A linked occurrence references a completed component or an earlier occurrence. Its owner-local source index is serialized instead of a native occurrence ID. A fresh identity pose must reference a completed component definition.
-
-[Implementation source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cbbf48d7cbce87d3c062305ed4a52414604459f1/src/cbpf/ir/component.py)
-```
+- {doc}`../reference/ir/occurrence`
 

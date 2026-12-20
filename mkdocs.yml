@@ -58,6 +58,24 @@ nav:
           - Cylinder: api/cylinder.md
       - Boolean operations:
           - Cut: api/cut.md
+  - Object Reference:
+      - Overview: reference/index.md
+      - Model and ownership:
+          - ModelIR: reference/ir/model.md
+          - ComponentIR: reference/ir/component.md
+          - OccurrenceIR: reference/ir/occurrence.md
+      - Solid geometry:
+          - ShapeIR: reference/ir/shape.md
+          - BoxIR: reference/ir/box.md
+          - CylinderIR: reference/ir/cylinder.md
+      - Operations and history:
+          - BooleanIR: reference/ir/boolean.md
+          - BodyMoveIR: reference/ir/body-move.md
+          - Lineage: reference/ir/lineage.md
+      - Planar geometry and extrusion:
+          - ProfileMoveIR: reference/ir/profile-move.md
+          - SketchIR: reference/ir/sketch.md
+          - ExtrudeIR: reference/ir/extrude.md
   - Product architecture:
       - Overview: design/index.md
       - System and packages: design/system.md
@@ -67,5 +85,5 @@ nav:
   - SolidCraft output: backend.md
   - Verification: verification.md
   - Traceability workspace: workspace.md
-  - Objects: objects/index.md
+  - Traceability objects: objects/index.md
   - Compare views: https://brainboxemb.github.io/exp.2026-018.cbpf-documentation/

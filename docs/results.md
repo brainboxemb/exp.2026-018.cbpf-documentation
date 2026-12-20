@@ -40,7 +40,11 @@ The new design section separates the library architecture from documentation inf
 
 ## Architecture structure and history probes
 
-The product architecture now has separate system/package, IR, operation history and successor candidate pages. The two backend-free probes distinguish folded primitive placement from retained composite move history and check the actual compiler/lineage output. The successor text records a candidate separation of authored operations, neutral evaluation and native translation without approving a new object hierarchy. Six additional architecture objects extend the existing graph. Build verification is pending.
+The product architecture now has separate system/package, IR, operation history and successor candidate pages. The two backend-free probes distinguish folded primitive placement from retained composite move history and check the actual compiler/lineage output. The successor text records a candidate separation of authored operations, neutral evaluation and native translation without approving a new object hierarchy. Six additional architecture objects extend the existing graph. [Run 50666275537](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50666275537) passed documentation and deployment.
+
+## Individual IR object reference
+
+The twelve existing IR type Needs are moved to individual pages, keeping stable IDs and links. Each page adds an explicit contract (state, invariants, ownership), source-generated class/method documentation, related objects and available compiled examples. The architecture becomes a description of cooperation between types. The Material portal presents a grouped internal Object Reference alongside the public API, and the traceability pages remain a separate derived view. Both renderers use the same authored contract and captured evidence. No new CBPF type or runtime behavior is introduced. This revision is awaiting build verification.
 
 ## Next experiments
 

@@ -5,6 +5,12 @@
 {% set native.present = true %}
 {% endfor %}
 
+## Internal representation
+
+{% for id in needs[spec].links if needs[id].type == "irtype" %}
+- [{{ needs[id].title }}](../{{ needs[id].docname }}.md)
+{% endfor %}
+
 ## Functional example
 
 The example expression comes from the executed scenario tagged `@example`.

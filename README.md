@@ -17,3 +17,5 @@ Stable Gherkin specification/case tags link the JUnit results to API pages via S
 The Material workspace reuses the existing Event Timing portal UI at a pinned revision, with the verified Needs graph as its only relationship source. Product architecture starts with [the product architecture](docs/design/index.md), including actual compiled examples and class relationships. It is an as-built description, not a decision for a successor. See [experiment results](docs/results.md) for observed runs and remaining checks.
 
 Status: initial experiment, not a production tooling selection.
+
+The internal [object reference](docs/reference/index.md) owns the individual IR class contracts; the architecture and interactive graph refer to those same objects.
