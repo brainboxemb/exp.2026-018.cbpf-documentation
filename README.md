@@ -1,5 +1,14 @@
 # CBPF documentation experiment
 
+| Repository status | Details |
+| --- | --- |
+| Lifecycle | Experimental — documentation and navigation reference slice |
+| MAIN | Both documentation renderers and source reference implemented |
+| DEV | Not used in this experiment |
+| Verification | [Successful run 50669659885](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions/runs/50669659885) at `10f202c` · [all runs](https://github.com/brainboxemb/exp.2026-018.cbpf-documentation/actions) |
+| Documentation | [Published reference site](https://brainboxemb.github.io/exp.2026-018.cbpf-documentation/) · [observed results](docs/results.md) |
+| Release | None; no production tooling selection |
+
 Experiment 2026-018 investigates a single navigable documentation tree connecting Python API, SolidCraft commands, executable specifications, native CAD output and actual verification evidence.
 
 ## Scope
@@ -16,6 +25,5 @@ Stable Gherkin specification/case tags link the JUnit results to API pages via S
 
 The Material workspace reuses the existing Event Timing portal UI at a pinned revision, with the verified Needs graph as its only relationship source. Product architecture starts with [the product architecture](docs/design/index.md), including actual compiled examples and class relationships. It is an as-built description, not a decision for a successor. See [experiment results](docs/results.md) for observed runs and remaining checks.
 
-Status: initial experiment, not a production tooling selection.
 
 The internal [object reference](docs/reference/index.md) renders the individual IR class contracts directly from Python source; the architecture and interactive graph refer to those same objects.
